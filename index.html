@@ -1,0 +1,4067 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d10" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FlowAffiliate" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f59e0b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%23111317'%3EGF%3C/text%3E%3C/svg%3E" />
+  <title>FlowAffiliate Studio · Tạo Video TikTok 1-Click với Google Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0b0d10;
+      --bg-panel: #12161b;
+      --bg-card: #191f27;
+      --bg-elevated: #202833;
+      --bg-input: #0e1217;
+      --border-subtle: #262f3b;
+      --border-strong: #374352;
+      --text-primary: #f3f5f8;
+      --text-secondary: #a2adbc;
+      --text-muted: #707d8f;
+      --accent-amber: #f59e0b;
+      --accent-amber-hover: #fbbf24;
+      --accent-amber-text: #111317;
+      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --status-green: #10b981;
+      --status-green-soft: rgba(16, 185, 129, 0.14);
+      --status-red: #ef4444;
+      --status-red-soft: rgba(239, 68, 68, 0.14);
+      --status-sky: #38bdf8;
+      --status-sky-soft: rgba(56, 189, 248, 0.14);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 12px 20px;
+      background: rgba(11, 13, 16, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .brand > div {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-amber);
+      color: var(--accent-amber-text);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-panel);
+      color: var(--text-secondary);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .pill.is-ok {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: var(--status-green-soft);
+      color: #6ee7b7;
+    }
+    .pill.is-ok .pill-dot { background: var(--status-green); }
+
+    .pill.is-warn {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: var(--accent-amber-soft);
+      color: #fcd34d;
+    }
+    .pill.is-warn .pill-dot { background: var(--accent-amber); }
+
+    .pill.is-err {
+      border-color: rgba(239, 68, 68, 0.35);
+      background: var(--status-red-soft);
+      color: #fca5a5;
+    }
+    .pill.is-err .pill-dot { background: var(--status-red); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 13px;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-elevated);
+      border-color: #4a596d;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-amber);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber-text);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-amber-hover);
+      border-color: var(--accent-amber-hover);
+    }
+
+    .btn-danger {
+      background: var(--status-red-soft);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-google {
+      background: #1a212b;
+      border-color: #3a4759;
+      color: #f3f5f8;
+      font-weight: 600;
+    }
+
+    .btn-google:hover:not(:disabled) {
+      background: #232c3a;
+      border-color: #55667e;
+    }
+
+    .profile-chip {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 6px 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: var(--status-green-soft);
+      font-size: 12px;
+    }
+
+    .profile-chip.is-visible {
+      display: inline-flex;
+    }
+
+    .profile-chip img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-card);
+    }
+
+    .oauth-account-card {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.09);
+    }
+
+    .oauth-account-card.is-visible {
+      display: flex;
+    }
+
+    .oauth-account-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .oauth-account-info img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      background: var(--bg-card);
+    }
+
+    .btn-accent-outline {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: var(--accent-amber-soft);
+      color: #fde68a;
+    }
+
+    .btn-accent-outline:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.24);
+      border-color: var(--accent-amber);
+    }
+
+    .file-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: var(--accent-amber-soft);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-size: 13px;
+    }
+
+    .file-banner.is-visible {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .workspace {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+      display: grid;
+      grid-template-columns: minmax(420px, 530px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .panel + .panel {
+      margin-top: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .section-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Preset Grid & Filters */
+    .preset-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .filter-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-chip.is-active {
+      border-color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-amber);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      max-height: 292px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    @media (max-width: 560px) {
+      .preset-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preset-card {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+
+    .preset-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .preset-card.is-active {
+      border-color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.09);
+    }
+
+    .preset-name {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .preset-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-amber);
+      flex-shrink: 0;
+    }
+
+    .preset-desc {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Dropzones */
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .upload-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dropzone {
+      position: relative;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+
+    .dropzone.is-dragover, .dropzone:focus-within {
+      border-color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.06);
+    }
+
+    .dropzone-trigger {
+      flex: 1;
+      width: 100%;
+      padding: 12px 10px;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .dropzone-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .dropzone-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .dropzone-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .dropzone-preview {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 158px;
+      background: #07090b;
+    }
+
+    .dropzone.has-image .dropzone-trigger {
+      display: none;
+    }
+
+    .dropzone.has-image .dropzone-preview {
+      display: block;
+    }
+
+    .dropzone-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dropzone-meta {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 6px 8px;
+      background: rgba(11, 13, 16, 0.86);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .dropzone-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(11, 13, 16, 0.85);
+      color: #fff;
+      font-weight: 700;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .dropzone-remove:hover {
+      background: var(--status-red);
+      border-color: var(--status-red);
+    }
+
+    .paste-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    .seg-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      flex: 1 1 auto;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .seg-btn.is-active {
+      border-color: var(--accent-amber);
+      background: var(--accent-amber-soft);
+      color: #fde68a;
+    }
+
+    .seg-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      accent-color: var(--accent-amber);
+      width: 15px;
+      height: 15px;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .range-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent-amber);
+    }
+
+    .mono-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-amber);
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .constraint-note {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #fcd34d;
+      display: none;
+    }
+
+    .constraint-note.is-visible {
+      display: block;
+    }
+
+    .prompt-preview-box {
+      margin-top: 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+    }
+
+    .prompt-preview-box summary {
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+
+    .prompt-preview-text {
+      margin: 0;
+      padding: 0 10px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .ai-vision-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .ai-vision-result {
+      display: none;
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.08);
+      font-size: 12px;
+    }
+
+    .ai-vision-result.is-visible {
+      display: block;
+    }
+
+    .ai-vision-result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-bottom: 5px;
+    }
+
+    .ai-vision-result-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    .cta-stack {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-generate {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 14px;
+      border-radius: var(--radius-md);
+    }
+
+    .cta-sub-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .cta-sub-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Right Stage */
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 1081px) {
+      .stage-column {
+        position: sticky;
+        top: 74px;
+      }
+    }
+
+    .stage-viewport {
+      background: #06080a;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-frame {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .video-frame.is-portrait video {
+      width: min(100%, 310px);
+      aspect-ratio: 9 / 16;
+      max-height: 550px;
+      background: #000;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+    }
+
+    .video-frame.is-landscape video {
+      width: 100%;
+      max-width: 780px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+    }
+
+    .empty-stage {
+      text-align: center;
+      max-width: 440px;
+      color: var(--text-secondary);
+    }
+
+    .empty-stage h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .empty-stage p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .progress-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .progress-bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 35%;
+      background: var(--accent-amber);
+      animation: indeterminate 1.4s infinite ease-in-out;
+    }
+
+    @keyframes indeterminate {
+      0% { transform: translateX(-100%); width: 35%; }
+      50% { transform: translateX(90%); width: 45%; }
+      100% { transform: translateX(260%); width: 35%; }
+    }
+
+    .log-list {
+      margin: 0;
+      padding: 8px;
+      list-style: none;
+      max-height: 140px;
+      overflow-y: auto;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .log-list li + li {
+      margin-top: 3px;
+    }
+
+    .stage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .tryon-strip {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+
+    .tryon-strip.is-visible {
+      display: flex;
+    }
+
+    .tryon-strip img {
+      width: 56px;
+      height: 82px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+    }
+
+    .batch-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .error-banner {
+      display: none;
+      padding: 10px 12px;
+      margin-top: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: var(--status-red-soft);
+      color: #fecaca;
+      font-size: 13px;
+    }
+
+    .error-banner.is-visible {
+      display: block;
+    }
+
+    /* History Gallery */
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .history-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .history-thumb {
+      width: 100%;
+      height: 150px;
+      background: #050709;
+      object-fit: cover;
+      display: block;
+    }
+
+    .history-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .history-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 7, 9, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 660px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tab-btn.is-active {
+      border-color: var(--accent-amber);
+      background: var(--accent-amber-soft);
+      color: #fde68a;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.is-active {
+      display: block;
+    }
+
+    .info-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .info-box a {
+      color: var(--accent-amber);
+    }
+
+    .verify-result {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      display: none;
+    }
+
+    .verify-result.is-ok {
+      display: block;
+      background: var(--status-green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #a7f3d0;
+    }
+
+    .verify-result.is-err {
+      display: block;
+      background: var(--status-red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .mobile-toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      z-index: 90;
+      max-width: min(92vw, 460px);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(18, 22, 27, 0.96);
+      color: #d1fae5;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .mobile-toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+        gap: 8px;
+      }
+
+      .brand {
+        flex: 1 1 100%;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .topbar-actions {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 6px;
+      }
+
+      .pill {
+        padding: 5px 9px;
+        font-size: 11px;
+      }
+
+      .workspace {
+        padding: 12px 10px calc(36px + env(safe-area-inset-bottom));
+        gap: 12px;
+      }
+
+      .panel {
+        padding: 12px;
+        border-radius: var(--radius-md);
+      }
+
+      .preset-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+      }
+
+      .filter-chip {
+        flex-shrink: 0;
+        min-height: 34px;
+        padding: 6px 12px;
+      }
+
+      .preset-grid {
+        grid-template-columns: 1fr;
+        max-height: 270px;
+      }
+
+      .upload-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .dropzone {
+        min-height: 108px;
+      }
+
+      .dropzone-trigger {
+        padding: 8px 6px;
+      }
+
+      .dropzone-badge {
+        font-size: 9px;
+      }
+
+      .dropzone-title {
+        font-size: 12px;
+      }
+
+      .dropzone-sub {
+        font-size: 10px;
+      }
+
+      .grid-2, .grid-3, .cta-sub-row {
+        grid-template-columns: 1fr;
+      }
+
+      .btn, .seg-btn {
+        min-height: 42px;
+      }
+
+      .btn-sm {
+        min-height: 36px;
+      }
+
+      input, select, textarea {
+        font-size: 16px;
+      }
+
+      .stage-column {
+        position: static;
+      }
+
+      .video-frame.is-portrait {
+        max-height: 62vh;
+      }
+
+      .modal-card {
+        width: calc(100vw - 20px);
+        max-height: 88vh;
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">GF</div>
+      <div>
+        <h1 class="brand-title">FlowAffiliate Studio</h1>
+        <p class="brand-sub">Tạo video TikTok Affiliate 1-Click · Ảnh mặt + Mẫu áo → Google Flow (Omni Flash 1.2 &amp; Veo 3.1)</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="bridgeStatusPill" class="pill is-warn" title="Trạng thái cầu nối local server.py">
+        <span class="pill-dot"></span>
+        <span id="bridgeStatusText">Đang kiểm tra cầu nối...</span>
+      </span>
+      <span id="authStatusPill" class="pill is-err">
+        <span class="pill-dot"></span>
+        <span id="authStatusText">Chưa kết nối Google Flow</span>
+      </span>
+      <div id="topGoogleProfileChip" class="profile-chip">
+        <img id="topGoogleAvatar" alt="" />
+        <span id="topGoogleEmail" style="font-weight:600; color:#d1fae5;"></span>
+        <button type="button" class="btn btn-sm" id="topGoogleLogoutBtn" style="padding:3px 8px; font-size:11px;">Đăng xuất</button>
+      </div>
+      <button type="button" class="btn btn-google" id="topGoogleLoginBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.48 0-.72-.06-1.41-.19-2.08H12z"/>
+          <path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.61-2.42l-3.3-2.56c-.91.61-2.08.98-3.31.98-2.55 0-4.71-1.72-5.48-4.04H3.11v2.64A9.99 9.99 0 0 0 12 22z"/>
+          <path fill="#4A90E2" d="M6.52 13.96A5.99 5.99 0 0 1 6.2 12c0-.68.12-1.34.32-1.96V7.4H3.11A9.99 9.99 0 0 0 2 12c0 1.61.39 3.13 1.11 4.6l3.41-2.64z"/>
+          <path fill="#FBBC05" d="M12 6.01c1.47 0 2.79.51 3.83 1.5l2.87-2.87C16.95 3.01 14.7 2 12 2A9.99 9.99 0 0 0 3.11 7.4l3.41 2.64C7.29 7.72 9.45 6.01 12 6.01z"/>
+        </svg>
+        <span>Đăng nhập Google</span>
+      </button>
+      <button type="button" class="btn" id="openConnectBtn">Cài đặt Kết nối</button>
+    </div>
+  </header>
+
+  <div id="fileProtocolBanner" class="file-banner" role="status">
+    <span id="fileBannerMsg">
+      Trang đang mở qua <code>file://</code>. Để gọi trực tiếp Google Flow không bị CORS và lưu video MP4 vào máy, hãy chạy <code>start.bat</code> rồi mở <code>http://127.0.0.1:8765</code>.
+    </span>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-primary btn-sm" id="switchToLocalhostBtn" style="display:none;">Mở Studio Localhost (1-Click)</button>
+      <button type="button" class="btn btn-sm" id="recheckBridgeBtn">Kiểm tra lại cầu nối</button>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <!-- Left Column: Controls -->
+    <section aria-label="Bảng điều khiển tạo video">
+      <!-- 1. 1-Click Presets -->
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">1. Mẫu Affiliate TikTok 1-Click</h2>
+          <span class="section-hint" id="presetCountHint">14 mẫu quay chuẩn KOC</span>
+        </div>
+        <div class="preset-filters" id="presetFilterBar" role="tablist" aria-label="Lọc kiểu quay affiliate"></div>
+        <div class="preset-grid" id="presetGrid" role="radiogroup" aria-label="Mẫu video affiliate"></div>
+      </div>
+
+      <!-- 2. Face + Shirt + Scene + Prompt -->
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">2. Nguyên liệu (Mặt + Mẫu Áo + Prompt)</h2>
+          <span class="section-hint">Kéo thả hoặc Ctrl+V</span>
+        </div>
+
+        <div class="upload-grid">
+          <!-- Face -->
+          <div class="dropzone" id="zoneFace" data-slot="face" tabindex="0" aria-label="Khu vực tải ảnh khuôn mặt">
+            <input type="file" id="inputFace" class="sr-only" accept="image/*" />
+            <button type="button" class="dropzone-trigger" data-pick="face">
+              <span class="dropzone-badge">1 · BẮT BUỘC / GỢI Ý</span>
+              <span class="dropzone-title">Ảnh khuôn mặt</span>
+              <span class="dropzone-sub">Rõ mặt, đủ sáng</span>
+            </button>
+            <div class="dropzone-preview">
+              <img id="previewFace" alt="Xem trước ảnh khuôn mặt" />
+              <button type="button" class="dropzone-remove" data-clear="face" aria-label="Xóa ảnh khuôn mặt">×</button>
+              <div class="dropzone-meta" id="metaFace"></div>
+            </div>
+          </div>
+
+          <!-- Garment -->
+          <div class="dropzone" id="zoneGarment" data-slot="garment" tabindex="0" aria-label="Khu vực tải ảnh mẫu áo">
+            <input type="file" id="inputGarment" class="sr-only" accept="image/*" />
+            <button type="button" class="dropzone-trigger" data-pick="garment">
+              <span class="dropzone-badge">2 · SẢN PHẨM</span>
+              <span class="dropzone-title">Ảnh mẫu áo</span>
+              <span class="dropzone-sub">Áo phẳng hoặc mẫu mặc</span>
+            </button>
+            <div class="dropzone-preview">
+              <img id="previewGarment" alt="Xem trước ảnh mẫu áo" />
+              <button type="button" class="dropzone-remove" data-clear="garment" aria-label="Xóa ảnh mẫu áo">×</button>
+              <div class="dropzone-meta" id="metaGarment"></div>
+            </div>
+          </div>
+
+          <!-- Scene -->
+          <div class="dropzone" id="zoneScene" data-slot="scene" tabindex="0" aria-label="Khu vực tải ảnh bối cảnh tùy chọn">
+            <input type="file" id="inputScene" class="sr-only" accept="image/*" />
+            <button type="button" class="dropzone-trigger" data-pick="scene">
+              <span class="dropzone-badge">3 · TÙY CHỌN</span>
+              <span class="dropzone-title">Ảnh bối cảnh</span>
+              <span class="dropzone-sub">Studio, quán cafe...</span>
+            </button>
+            <div class="dropzone-preview">
+              <img id="previewScene" alt="Xem trước ảnh bối cảnh" />
+              <button type="button" class="dropzone-remove" data-clear="scene" aria-label="Xóa ảnh bối cảnh">×</button>
+              <div class="dropzone-meta" id="metaScene"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="paste-note">
+          <span>Mẹo: Bấm vào ô ảnh rồi nhấn <code>Ctrl+V</code> để dán ảnh từ clipboard.</span>
+          <span id="activeSlotLabel">Ô dán hiện tại: Ảnh khuôn mặt</span>
+        </div>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="field">
+            <label class="field-label" for="garmentCategory">Loại trang phục</label>
+            <select id="garmentCategory" class="select">
+              <option value="tshirt">Áo thun (T-shirt)</option>
+              <option value="polo">Áo Polo</option>
+              <option value="shirt">Áo sơ mi</option>
+              <option value="hoodie">Hoodie / Sweater</option>
+              <option value="jacket">Áo khoác</option>
+              <option value="dress">Váy / Set đồ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="garmentFit">Phom dáng (Fit)</label>
+            <select id="garmentFit" class="select">
+              <option value="oversize">Oversize rộng thoải mái</option>
+              <option value="regular" selected>Regular vừa vặn</option>
+              <option value="slim">Slim ôm tôn dáng</option>
+              <option value="croptop">Croptop dáng ngắn</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="lockGarmentDetail" checked />
+          <span>Khóa đúng màu vải, cổ áo, đường may và logo/họa tiết in trên mẫu áo</span>
+        </label>
+
+        <div class="field" style="margin-top: 12px;">
+          <div class="ai-vision-bar">
+            <label class="field-label" for="promptInput">
+              <span>Prompt hành động &amp; bối cảnh (để trống vẫn chạy 1-Click theo mẫu)</span>
+            </label>
+            <button type="button" class="btn btn-sm btn-accent-outline" id="analyzeGarmentBtn">
+              ✨ AI Đọc Mẫu Áo &amp; Viết Prompt (Free Tier)
+            </button>
+          </div>
+          <textarea
+            id="promptInput"
+            class="textarea"
+            placeholder="Mô tả chi tiết áo/hành động bổ sung (tùy chọn — để trống vẫn chạy đúng góc quay của Mẫu Affiliate đã chọn, hoặc bấm AI Đọc Mẫu Áo để chỉ điền mô tả vải &amp; phom áo)..."
+          ></textarea>
+        </div>
+
+        <div id="aiVisionResultCard" class="ai-vision-result" role="status">
+          <div class="ai-vision-result-head">
+            <span>✓ AI đã đọc mẫu áo &amp; cập nhật Prompt</span>
+            <span id="aiVisionCopyStatus" style="font-weight:600; font-size:11px;"></span>
+          </div>
+          <div id="aiVisionSummaryText" style="color:var(--text-primary);"></div>
+          <div class="ai-vision-result-actions">
+            <button type="button" class="btn btn-sm" id="copyAnalyzedPromptBtn">Copy lại Prompt Flow</button>
+            <button type="button" class="btn btn-sm btn-primary" id="openFlowAfterAnalyzeBtn">Mở Google Flow Web</button>
+            <button type="button" class="btn btn-sm" id="downloadCleanPngsBtn">Tải ảnh PNG chuẩn</button>
+          </div>
+        </div>
+
+        <details class="prompt-preview-box">
+          <summary>Xem Prompt thực tế sẽ gửi sang Google Flow</summary>
+          <pre class="prompt-preview-text" id="composedPromptPreview"></pre>
+        </details>
+      </div>
+
+      <!-- 3. Model, Ratio, Quality, Duration, Advanced -->
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">3. Thông số Google Flow (Model, Tỷ lệ, Thời gian, Chất lượng)</h2>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="modelSelect">
+            <span>Model trong Google Flow</span>
+            <span id="modelBadgeText" class="section-hint"></span>
+          </label>
+          <select id="modelSelect" class="select"></select>
+        </div>
+
+        <div class="field" style="margin-top: 10px;">
+          <span class="field-label">Chế độ ghép nhân vật + áo</span>
+          <div class="seg-group" id="pipelineModeGroup">
+            <button type="button" class="seg-btn is-active" data-pipeline="ingredients_r2v">Ingredients to Video (Nhanh · 1 bước)</button>
+            <button type="button" class="seg-btn" data-pipeline="tryon_i2v">AI Mặc Thử Trước (Nano Banana 2.1) + Video</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 10px;">
+          <div class="field">
+            <span class="field-label">Tỷ lệ khung hình</span>
+            <div class="seg-group" id="aspectRatioGroup">
+              <button type="button" class="seg-btn is-active" data-ratio="9:16">9:16 TikTok</button>
+              <button type="button" class="seg-btn" data-ratio="16:9">16:9 Ngang</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Chất lượng / Độ phân giải</span>
+            <div class="seg-group" id="resolutionGroup">
+              <button type="button" class="seg-btn" data-res="360p">360p</button>
+              <button type="button" class="seg-btn" data-res="720p">720p</button>
+              <button type="button" class="seg-btn is-active" data-res="1080p">1080p</button>
+              <button type="button" class="seg-btn" data-res="4k">4K</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top: 10px;">
+          <div class="field-label">
+            <span>Thời lượng video (giây)</span>
+            <span class="section-hint" id="durationRuleHint">Omni Flash 1.2 hỗ trợ 3–15s</span>
+          </div>
+          <div class="range-row">
+            <input type="range" id="durationSlider" min="3" max="15" step="1" value="8" />
+            <span class="mono-badge" id="durationBadge">8s</span>
+          </div>
+          <div class="seg-group" id="durationQuickPills" style="margin-top: 6px;"></div>
+          <div class="constraint-note" id="constraintNote"></div>
+        </div>
+
+        <details style="margin-top: 12px;">
+          <summary style="cursor:pointer; font-size:12px; font-weight:600; color:var(--text-secondary);">Tùy chỉnh nâng cao (Camera, Ánh sáng, Âm thanh, Số lượng video, Seed)</summary>
+          <div class="grid-2" style="margin-top: 10px;">
+            <div class="field">
+              <label class="field-label" for="cameraMove">Chuyển động Camera</label>
+              <select id="cameraMove" class="select">
+                <option value="mirror_full">Quay gương toàn thân iPhone 24mm (Chuẩn Video 1)</option>
+                <option value="low_angle_up">Góc thấp ngang gối hướng lên (Hack chiều cao)</option>
+                <option value="eye_level_tripod">Đặt tripod ngang ngực/mắt trực diện (Haul KOC)</option>
+                <option value="fabric_pull_test">Cận chất vải &amp; tay kéo thử rồi lùi toàn thân</option>
+                <option value="elevator_mirror_pov">Selfie gương thang máy chung cư (Góc trend)</option>
+                <option value="top_down_flatlay">Góc 90° từ trên xuống bàn/giường (No-face)</option>
+                <option value="seated_three_quarter">Ngồi bàn cafe ngang tầm mắt (Góc 3/4)</option>
+                <option value="static_pose">Đặt điện thoại cố định toàn thân</option>
+                <option value="walk_follow">Cầm điện thoại đi theo ngoài phố / sảnh</option>
+                <option value="detail_to_full">Cận chất vải điện thoại → Lùi toàn thân gương</option>
+                <option value="orbit_360">Cầm điện thoại quay nhẹ góc nghiêng</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="lightingStyle">Ánh sáng</label>
+              <select id="lightingStyle" class="select">
+                <option value="apartment_daylight">Hành lang căn hộ + nắng rèm cửa (Chuẩn Video 1)</option>
+                <option value="cozy_room">Phòng ngủ decor cửa sổ tự nhiên</option>
+                <option value="morning_sun">Nắng sáng ngoài trời tự nhiên</option>
+                <option value="lobby_daylight">Sảnh kính chung cư &amp; lối đi sáng tự nhiên</option>
+                <option value="elevator_overhead">Đèn trần thang máy chung cư thực tế</option>
+                <option value="afternoon_cafe">Nắng chiều cửa sổ quán cafe</option>
+                <option value="shop_fitting">Đèn phòng thử đồ thực tế</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top: 10px;">
+            <div class="field">
+              <label class="field-label" for="audioMode">Âm thanh</label>
+              <select id="audioMode" class="select">
+                <option value="upbeat_bgm">Nhạc nền sôi động (Tắt thoại)</option>
+                <option value="mute">Tắt thoại / Yên tĩnh</option>
+                <option value="ambient">Âm thanh môi trường</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="batchCount">Số video / 1 lần bấm</label>
+              <select id="batchCount" class="select">
+                <option value="1" selected>1 video</option>
+                <option value="2">2 video</option>
+                <option value="4">4 video (A/B Test)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="seedInput">Seed (tùy chọn)</label>
+              <input type="number" id="seedInput" class="input" min="0" max="2147483647" placeholder="Ngẫu nhiên" />
+            </div>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="singleShotCheck" checked />
+            <span>Giữ 1 cảnh quay liền mạch (không tự cắt chuyển góc đột ngột)</span>
+          </label>
+
+          <div class="field" style="margin-top: 8px;">
+            <label class="field-label" for="negativePromptInput">Yếu tố cần tránh (Negative Prompt)</label>
+            <input type="text" id="negativePromptInput" class="input" placeholder="Mặc định: tránh nền studio, đèn softbox, xóa phông giả, da nhựa CGI, cười hở răng đơ nhìn ống kính..." />
+          </div>
+        </details>
+
+        <div class="cta-stack">
+          <button type="button" class="btn btn-primary btn-generate" id="generateBtn">
+            ⚡ TẠO VIDEO AI 1-CLICK (Ctrl+Enter)
+          </button>
+          <div class="cta-sub-row">
+            <button type="button" class="btn" id="tryonPreviewBtn">Xem thử ảnh mặc áo trước</button>
+            <button type="button" class="btn" id="exportFlowWebBtn">Mở Google Flow Web + Copy Prompt</button>
+          </div>
+        </div>
+
+        <div id="formErrorBanner" class="error-banner" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Stage & History -->
+    <section class="stage-column" aria-label="Khung xem trước và lịch sử video">
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">Khung Xem Trước Video TikTok</h2>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="mono-badge" id="viewportRatioBadge">9:16</span>
+            <button type="button" class="btn btn-sm" id="openOutputsBtn">Mở thư mục outputs</button>
+          </div>
+        </div>
+
+        <div class="stage-viewport" id="stageViewport">
+          <div class="empty-stage" id="emptyStage">
+            <h3>Sẵn sàng tạo video Affiliate chỉ với 1 Click</h3>
+            <p>Tải lên <strong>Ảnh khuôn mặt</strong> + <strong>Ảnh mẫu áo</strong> ở cột trái, chọn mẫu TikTok có sẵn rồi nhấn <strong>⚡ TẠO VIDEO AI 1-CLICK</strong>.</p>
+          </div>
+
+          <div class="progress-box" id="progressBox" style="display:none;">
+            <div class="progress-head">
+              <span id="progressTitle">Đang xử lý...</span>
+              <button type="button" class="btn btn-danger btn-sm" id="cancelJobBtn">Hủy</button>
+            </div>
+            <div class="progress-bar-track"><div class="progress-bar-fill"></div></div>
+            <ul class="log-list" id="jobLogList"></ul>
+          </div>
+
+          <div class="video-frame is-portrait" id="videoFrame" style="display:none;">
+            <video id="mainVideoPlayer" controls playsinline loop></video>
+          </div>
+        </div>
+
+        <div class="batch-strip" id="batchStrip" style="display:none;"></div>
+
+        <div class="tryon-strip" id="tryonStrip">
+          <img id="tryonStripImg" alt="Ảnh AI mặc thử áo" />
+          <div style="flex:1; min-width:0;">
+            <div style="font-weight:700; font-size:13px;">Ảnh AI Mặc Thử (Nano Banana 2.1)</div>
+            <div style="font-size:12px; color:var(--text-secondary);">Đã ghép mặt + áo thành khung hình đầu tiên.</div>
+          </div>
+          <a id="tryonDownloadLink" class="btn btn-sm" download="tryon_preview.png" href="#">Tải ảnh</a>
+        </div>
+
+        <div class="stage-toolbar" id="stageToolbar" style="display:none;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a id="downloadVideoLink" class="btn btn-primary btn-sm" download="tiktok_affiliate.mp4" href="#">⬇ Tải video MP4</a>
+            <button type="button" class="btn btn-sm" id="extendVideoBtn" style="display:none;">➕ Nối dài thêm +8s (Omni Extend)</button>
+            <button type="button" class="btn btn-sm" id="copyPromptResultBtn">Copy Prompt đã dùng</button>
+          </div>
+          <span class="section-hint" id="resultMetaText"></span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">Lịch Sử Video Đã Tạo</h2>
+          <button type="button" class="btn btn-sm" id="refreshHistoryBtn">Làm mới</button>
+        </div>
+        <div id="historyContainer" class="history-grid"></div>
+        <div id="historyEmpty" class="section-hint">Chưa có video nào trong thư mục <code>outputs/</code>.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Google Flow Connection Modal -->
+  <div class="modal-backdrop" id="connectModal" role="dialog" aria-modal="true" aria-labelledby="connectModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 class="modal-title" id="connectModalTitle">Kết nối Tài Khoản Google Flow</h2>
+        <button type="button" class="btn btn-sm" id="closeConnectBtn" aria-label="Đóng hộp thoại">Đóng (Esc)</button>
+      </div>
+
+      <div class="info-box" style="margin-top: 12px;">
+        <strong>Thông tin kết nối:</strong> Bạn có thể <strong>Đăng nhập Google (OAuth 2.0)</strong> trực tiếp ngay trong trang web này (kết nối vào Google Cloud / Vertex AI / Gemini API, tự làm mới token) hoặc dán <strong>Google AI Studio Key</strong>. Nếu muốn dùng credit gói web trên <code>labs.google/fx/tools/flow</code> không bật Billing, dùng Tab 3.
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn is-active" data-tab="google_login" role="tab" aria-selected="true">1. Đăng nhập Google (OAuth 2.0)</button>
+        <button type="button" class="tab-btn" data-tab="api_key" role="tab" aria-selected="false">2. Google AI Studio Key</button>
+        <button type="button" class="tab-btn" data-tab="flow_web" role="tab" aria-selected="false">3. Dùng Google Flow Web</button>
+      </div>
+
+      <!-- Tab 1: Direct Google OAuth 2.0 Sign-In -->
+      <div class="tab-panel is-active" id="tab_google_login">
+        <div id="oauthStaticModeNotice" class="info-box" style="display:none; border-color:rgba(245,158,11,0.45); color:#fde68a;">
+          <strong>Đang chạy trên Web tĩnh (GitHub Pages / Điện thoại):</strong> Đăng nhập Google OAuth cần cầu nối Python <code>server.py</code> trên máy tính để giữ bí mật <code>Client Secret</code>. Trên điện thoại / GitHub Pages, hãy chuyển sang tab <strong>2. Gemini API Key</strong> — khóa chỉ lưu riêng trên máy này, không bao giờ gửi lên GitHub.
+        </div>
+        <div id="oauthLoggedInCard" class="oauth-account-card">
+          <div class="oauth-account-info">
+            <img id="oauthCardAvatar" alt="" />
+            <div style="min-width:0;">
+              <div id="oauthCardName" style="font-weight:700; font-size:13px; color:#f3f5f8;"></div>
+              <div id="oauthCardEmail" style="font-size:12px; color:#a7f3d0;"></div>
+              <div id="oauthCardMeta" style="font-size:11px; color:var(--text-secondary);"></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="verifyOAuthNowBtn">Kiểm tra kết nối</button>
+            <button type="button" class="btn btn-danger btn-sm" id="logoutOAuthBtn">Đăng xuất Google</button>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Thiết lập 1 lần để bật nút Đăng nhập Google:</strong> Vào <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Google Cloud Credentials</a> → <strong>Create Credentials → OAuth client ID</strong> (chọn loại <strong>Desktop app</strong>, hoặc <strong>Web application</strong> với Redirect URI <code id="oauthRedirectUriDisplay">http://127.0.0.1:8765/api/auth/oauth/callback</code> <button type="button" class="btn btn-sm" id="copyRedirectUriBtn" style="padding:2px 7px; font-size:11px; margin-left:4px;">Copy URI</button>) → tải file <code>client_secret_*.json</code> rồi nạp vào bên dưới.
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <input type="file" id="oauthClientJsonInput" class="sr-only" accept=".json,application/json" />
+          <button type="button" class="btn btn-sm btn-accent-outline" id="uploadOAuthJsonBtn">📂 Tải tệp client_secret_*.json</button>
+          <span id="oauthJsonStatus" class="section-hint">Chưa nạp OAuth Client JSON</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="oauthClientIdInput">OAuth Client ID</label>
+            <input type="text" id="oauthClientIdInput" name="flow_oauth_client_id_manual" class="input" placeholder="...apps.googleusercontent.com" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="oauthClientSecretInput">OAuth Client Secret</label>
+            <input type="password" id="oauthClientSecretInput" name="flow_oauth_secret_manual" class="input" placeholder="GOCSPX-..." autocomplete="new-password" spellcheck="false" data-lpignore="true" data-1p-ignore="true" readonly />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="field">
+            <label class="field-label" for="projectIdInput">Google Cloud Project ID (đã bật Billing)</label>
+            <input type="text" id="projectIdInput" class="input" placeholder="vd: my-flow-project-123" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="locationInput">Region</label>
+            <input type="text" id="locationInput" class="input" value="us-central1" />
+          </div>
+        </div>
+
+        <label class="check-row" style="margin-top:10px;">
+          <input type="checkbox" id="useVertexCheck" />
+          <span>Gọi Veo 3.1 qua Vertex AI (<code>aiplatform.googleapis.com</code>) thay vì Gemini API</span>
+        </label>
+
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-primary" id="startGoogleOAuthBtn" style="width:100%; padding:11px 14px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#111317" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.48 0-.72-.06-1.41-.19-2.08H12z"/>
+              <path fill="#111317" d="M12 22c2.7 0 4.96-.9 6.61-2.42l-3.3-2.56c-.91.61-2.08.98-3.31.98-2.55 0-4.71-1.72-5.48-4.04H3.11v2.64A9.99 9.99 0 0 0 12 22z"/>
+              <path fill="#111317" d="M6.52 13.96A5.99 5.99 0 0 1 6.2 12c0-.68.12-1.34.32-1.96V7.4H3.11A9.99 9.99 0 0 0 2 12c0 1.61.39 3.13 1.11 4.6l3.41-2.64z"/>
+              <path fill="#111317" d="M12 6.01c1.47 0 2.79.51 3.83 1.5l2.87-2.87C16.95 3.01 14.7 2 12 2A9.99 9.99 0 0 0 3.11 7.4l3.41 2.64C7.29 7.72 9.45 6.01 12 6.01z"/>
+            </svg>
+            <span>Đăng nhập bằng tài khoản Google</span>
+          </button>
+        </div>
+
+        <details style="margin-top:12px;">
+          <summary style="cursor:pointer; font-size:12px; font-weight:600; color:var(--text-secondary);">Tùy chọn khác: gcloud CLI hoặc dán Access Token thủ công</summary>
+          <div class="info-box" id="gcloudDetectBox" style="margin-top:8px;">
+            Đang kiểm tra <code>gcloud CLI</code> trên máy...
+          </div>
+          <label class="check-row" style="margin-bottom:8px;">
+            <input type="checkbox" id="useGcloudCliCheck" />
+            <span>Tự động lấy OAuth token từ tài khoản Google đã đăng nhập trên <code>gcloud CLI</code></span>
+          </label>
+          <div class="field">
+            <label class="field-label" for="oauthTokenInput">Dán OAuth2 Access Token thủ công (tùy chọn)</label>
+            <input type="password" id="oauthTokenInput" name="flow_oauth_token_manual" class="input" placeholder="ya29...." autocomplete="new-password" spellcheck="false" data-lpignore="true" data-1p-ignore="true" />
+          </div>
+        </details>
+      </div>
+
+      <!-- Tab 2: API Key -->
+      <div class="tab-panel" id="tab_api_key">
+        <div class="info-box">
+          Lấy API Key từ tài khoản Google của bạn tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> (hỗ trợ <strong>Omni Flash 1.2</strong>, <strong>Nano Banana 2.1</strong> và đọc mẫu áo Free Tier).
+        </div>
+        <div class="field">
+          <label class="field-label" for="apiKeyInput">Gemini API Key (bắt đầu bằng AIza... hoặc AQ...)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="password" id="apiKeyInput" name="flow_gemini_api_key_manual" class="input" placeholder="Dán GEMINI_API_KEY của bạn vào đây..." autocomplete="new-password" spellcheck="false" data-lpignore="true" data-1p-ignore="true" />
+            <button type="button" class="btn btn-sm" id="toggleApiKeyVisBtn">Hiện</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Flow Web -->
+      <div class="tab-panel" id="tab_flow_web">
+        <div class="info-box">
+          Nếu bạn dùng gói <strong>Google AI Pro / Ultra</strong> trực tiếp trên web <code>labs.google/fx/tools/flow</code>, hãy tải sẵn <strong>Ảnh khuôn mặt</strong> + <strong>Ảnh mẫu áo</strong> ở cột trái rồi bấm nút bên dưới để tool tự ghép Prompt chuẩn Ingredients, copy vào clipboard và mở thẳng trang Google Flow trên trình duyệt đã đăng nhập của bạn.
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="modalLaunchFlowWebBtn">Copy Prompt &amp; Mở labs.google/fx/tools/flow</button>
+          <button type="button" class="btn" id="downloadNormalizedAssetsBtn">Tải 2 ảnh đã chuẩn hóa để thả vào Flow</button>
+        </div>
+      </div>
+
+      <div id="sharedAuthActions" style="margin-top: 14px; border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+        <label class="check-row" style="margin-bottom: 12px;">
+          <input type="checkbox" id="persistAuthCheck" checked />
+          <span id="persistAuthLabel">Lưu cấu hình kết nối vào máy (<code>c:\4\.flow_config.json</code>, không đưa lên Git)</span>
+        </label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="saveAndVerifyAuthBtn">Lưu &amp; Kiểm tra kết nối thực tế</button>
+            <button type="button" class="btn" id="saveOnlyAuthBtn">Chỉ lưu</button>
+          </div>
+          <button type="button" class="btn btn-danger" id="clearAuthBtn">Ngắt kết nối</button>
+        </div>
+        <div id="verifyResultBox" class="verify-result"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobileToast" class="mobile-toast" role="status"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const LOCAL_BRIDGE_URL = "http://127.0.0.1:8765";
+      const DIRECT_API_KEY_STORAGE = "flow_direct_gemini_api_key";
+      const DIRECT_VISION_MODELS = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-4-hydrogen",
+        "gemma-4-31b-it",
+        "gemma-4-26b-a4b-it"
+      ];
+
+      const PRESET_GROUPS = [
+        { id: "all", label: "Tất cả" },
+        { id: "mirror", label: "Gương & Phòng" },
+        { id: "angle", label: "Góc đẹp / Trend" },
+        { id: "detail", label: "Soi vải / No-face" },
+        { id: "outdoor", label: "Phố & Cafe" }
+      ];
+
+      const PRESETS = [
+        {
+          id: "mirror_tryon",
+          group: "mirror",
+          name: "KOC Quay Gương Căn Hộ iPhone",
+          tag: "CHUẨN VIDEO 1",
+          desc: "Quay toàn thân qua gương hành lang căn hộ, cầm iPhone tự nhiên như người thật.",
+          category: "tshirt",
+          fit: "regular",
+          camera: "mirror_full",
+          lighting: "apartment_daylight",
+          audio: "upbeat_bgm",
+          duration: 8,
+          prompt: "Filmed inside a bright everyday Vietnamese apartment hallway in a rounded brass-framed full-length standing mirror leaning against the wall, showing beige wood doors behind, glossy grey porcelain floor tiles reflecting soft morning sunlight through sheer white curtains on the left, and a small potted plant beside the mirror. In the mirror reflection, the person stands head-to-toe holding one white smartphone in her left hand near chest-shoulder level without ever switching hands or letting it vanish, looking naturally down at her phone screen with a calm closed-lip expression. Casual everyday KOC movement: she shifts her weight lightly onto one hip, touches the front garment detail with her free right hand, and angles her shoulders subtly up to 35 degrees to show the fit while keeping the phone grip continuous and visible."
+        },
+        {
+          id: "bedroom_mirror",
+          group: "mirror",
+          name: "Thử Áo Phòng Ngủ Decor Gương",
+          tag: "REVIEW",
+          desc: "Thử đồ phòng ngủ thực tế có cửa sổ sáng, tự nhiên không diễn.",
+          category: "hoodie",
+          fit: "oversize",
+          camera: "mirror_full",
+          lighting: "cozy_room",
+          audio: "upbeat_bgm",
+          duration: 8,
+          prompt: "Filmed in a lived-in modern bedroom standing mirror showing everyday room details in sharp focus. Holding one smartphone continuously in her left hand near her cheek without ever letting it drop or vanish, and glancing at her phone screen with a calm closed-lip expression, she casually smooths the sleeve and hem with her free right hand and angles up to 35 degrees to show the relaxed drape."
+        },
+        {
+          id: "coffee_ootd",
+          group: "outdoor",
+          name: "OOTD Quán Cafe / Dạo Phố Thô",
+          tag: "VIRAL",
+          desc: "Quay handheld ngoài phố bằng iPhone thật, không xóa phông giả.",
+          category: "shirt",
+          fit: "oversize",
+          camera: "walk_follow",
+          lighting: "morning_sun",
+          audio: "ambient",
+          duration: 8,
+          prompt: "Filmed directly by a friend's handheld smartphone (NO mirror, subject hands completely free with NO phone in hand) outside a sunlit Vietnamese coffee shop sidewalk at full-body distance. She walks casually toward the camera swinging both arms naturally or brushing hair back with a candid expression looking slightly off-lens, light morning breeze moving fabric naturally."
+        },
+        {
+          id: "balcony_daylight",
+          group: "outdoor",
+          name: "Ban Công Căn Hộ Nắng Sáng",
+          tag: "REAL",
+          desc: "Ánh sáng ban công chung cư tự nhiên, nét sâu toàn cảnh.",
+          category: "dress",
+          fit: "slim",
+          camera: "static_pose",
+          lighting: "morning_sun",
+          audio: "ambient",
+          duration: 8,
+          prompt: "Filmed directly from a stationary tripod on a bright apartment balcony (NO mirror, BOTH hands completely free with NO phone in hand) with potted plants and city buildings in deep focus behind. She tucks her hair behind one ear with an empty hand and turns smoothly side-to-front checking how the waist and sleeves drape in morning sunlight."
+        },
+        {
+          id: "fitting_room",
+          group: "mirror",
+          name: "Thử Đồ Phòng Thay Đồ Shop",
+          tag: "SHOP",
+          desc: "Gương phòng thử đồ thật, tạo cảm giác đi mua hàng quay review.",
+          category: "polo",
+          fit: "regular",
+          camera: "mirror_full",
+          lighting: "shop_fitting",
+          audio: "upbeat_bgm",
+          duration: 8,
+          prompt: "Raw smartphone mirror clip inside an everyday boutique fitting room with neutral curtain and warm overhead light. Maintaining a continuous steady grip on her phone in one hand near her cheek without ever dropping or disappearing, she adjusts the collar with her free hand and angles gently up to 35 degrees to check the shoulder fit."
+        },
+        {
+          id: "fabric_zoom",
+          group: "detail",
+          name: "Cận Vải Điện Thoại → Gương Toàn Thân",
+          tag: "DETAIL",
+          desc: "Soi chất vải thật bằng điện thoại rồi lùi ra gương toàn thân.",
+          category: "tshirt",
+          fit: "regular",
+          camera: "detail_to_full",
+          lighting: "apartment_daylight",
+          audio: "upbeat_bgm",
+          duration: 8,
+          prompt: "Handheld smartphone clip starting briefly close on the real fabric texture, collar stitching, and printed detail in natural daylight, then stepping smoothly back before an apartment hallway standing mirror while keeping a continuous grip on her smartphone in one hand to show the full-body outfit fit."
+        },
+        {
+          id: "low_angle_tall",
+          group: "angle",
+          name: "Góc Thấp Hack Chiều Cao",
+          tag: "HACK DÁNG",
+          desc: "Đặt máy thấp hướng nhẹ lên giúp chân dài, tôn phom áo quần năng động.",
+          category: "tshirt",
+          fit: "croptop",
+          camera: "low_angle_up",
+          lighting: "lobby_daylight",
+          audio: "upbeat_bgm",
+          duration: 8,
+          prompt: "Direct third-person low-angle smartphone clip placed near knee height looking gently upward in a sunlit apartment glass lobby (NO mirror, BOTH hands completely free with NO phone in hand), showing full head-to-shoes proportions and elongated leg line. She steps casually onto the tiled floor, slips one empty hand lightly into her pocket, shifts hip weight, and turns half-profile so the waistline and hem drape cleanly."
+        },
+        {
+          id: "eye_level_haul",
+          group: "mirror",
+          name: "Tripod Trực Diện · Haul Thử Đồ",
+          tag: "HAUL KOC",
+          desc: "Đặt điện thoại ngang ngực/mắt chân thật, không méo dáng, hợp video review bóc đơn.",
+          category: "shirt",
+          fit: "regular",
+          camera: "eye_level_tripod",
+          lighting: "apartment_daylight",
+          audio: "upbeat_bgm",
+          duration: 8,
+          prompt: "Filmed directly from a stationary eye-level smartphone tripod across the living room with NO mirror and BOTH hands completely free, NOT holding any phone. Standing naturally two meters in front of the tripod with curtains and wooden wardrobe in crisp deep focus behind, she uses both empty hands to smooth the shirt front, slightly lift her sleeves to prove armroom comfort, and turn cleanly side-to-side."
+        },
+        {
+          id: "stretch_fabric_test",
+          group: "detail",
+          name: "Kéo Vải Test Co Giãn & Đường May",
+          tag: "CHỐT ĐƠN",
+          desc: "Đưa gần máy kéo nhẹ vải chứng minh chất dày co giãn, giải quyết nỗi lo mua online.",
+          category: "tshirt",
+          fit: "regular",
+          camera: "fabric_pull_test",
+          lighting: "apartment_daylight",
+          audio: "upbeat_bgm",
+          duration: 8,
+          prompt: "Direct third-person smartphone review filmed by a stationary tripod or second person (NO mirror, subject holding NO phone) starting close at chest distance as BOTH empty hands pinch and gently tug the garment fabric to prove cotton thickness, elastic stretch recovery, and neat collar stitching, then stepping back smoothly to show the clean shoulder and torso fit."
+        },
+        {
+          id: "grwm_get_ready",
+          group: "mirror",
+          name: "GRWM Mặc Đồ Ra Ngoài (Hook 3s)",
+          tag: "GRWM",
+          desc: "Tự nhiên vừa chỉnh cổ áo/túi xách chuẩn bị đi chơi như clip Get Ready With Me.",
+          category: "jacket",
+          fit: "oversize",
+          camera: "eye_level_tripod",
+          lighting: "cozy_room",
+          audio: "upbeat_bgm",
+          duration: 8,
+          prompt: "Candid Get Ready With Me clip filmed directly from a stationary bedroom tripod angle beside a bright window (NO mirror, BOTH hands completely free with NO phone in hand). Starting mid-motion as she adjusts the outer layer across her shoulders with both empty hands, clips back stray hair, and hooks an everyday shoulder bag strap in a quick natural half-turn before stepping out."
+        },
+        {
+          id: "elevator_mirror",
+          group: "angle",
+          name: "Gương Thang Máy Chung Cư",
+          tag: "TREND",
+          desc: "Quay nhanh trong gương inox thang máy chung cư tạo cảm giác đời thực 100%.",
+          category: "hoodie",
+          fit: "oversize",
+          camera: "elevator_mirror_pov",
+          lighting: "elevator_overhead",
+          audio: "upbeat_bgm",
+          duration: 8,
+          prompt: "Raw vertical iPhone mirror clip reflected inside a brushed stainless-steel residential apartment elevator with subtle metallic glare and ceiling panel lighting. Holding one smartphone continuously in her left hand near chest-shoulder level without ever dropping or disappearing, looking calmly at the phone screen, she adjusts the hood or cuff lightly with her free right hand and shifts stance."
+        },
+        {
+          id: "lobby_walk_ootd",
+          group: "outdoor",
+          name: "Bước Sảnh Chung Cư / Cạnh Xe",
+          tag: "OOTD",
+          desc: "Bước đi tự nhiên qua sảnh kính chung cư khoe độ rủ váy/áo theo từng bước chân.",
+          category: "dress",
+          fit: "slim",
+          camera: "walk_follow",
+          lighting: "lobby_daylight",
+          audio: "upbeat_bgm",
+          duration: 8,
+          prompt: "Unedited direct third-person handheld iPhone tracking clip (NO mirror, subject hands completely free with NO phone in hand) filmed beside her as she walks casually across a bright glass-walled Vietnamese apartment lobby walkway in daytime. Natural walking stride swings both free arms gently and lets the fabric sway authentically with each step, looking relaxed off-camera."
+        },
+        {
+          id: "table_flatlay_hands",
+          group: "detail",
+          name: "Góc Trên Xuống · Mix Đồ Không Lộ Mặt",
+          tag: "NO-FACE",
+          desc: "Quay vuông góc 90° từ trên xuống giường/bàn chỉ lộ đôi tay vuốt phẳng và phối đồ.",
+          category: "polo",
+          fit: "regular",
+          camera: "top_down_flatlay",
+          lighting: "cozy_room",
+          audio: "upbeat_bgm",
+          duration: 8,
+          prompt: "Top-down 90-degree overhead smartphone flat-lay clip on a neat cream linen bedsheet by morning window light (NO face, NO standing body, NO mirror, NO phone in hands), showing only two empty hands gently smoothing the collar, folding back a corner of the hem to reveal fabric thickness, and placing everyday accessories beside the folded garment."
+        },
+        {
+          id: "sitting_cafe_vibe",
+          group: "outdoor",
+          name: "Ngồi Quán Cafe Nắng Chiều",
+          tag: "CAFE",
+          desc: "Góc ngồi đối diện bàn cafe nắng chiều nhẹ, khoe phom áo khi ngồi cực hợp KOC nữ.",
+          category: "shirt",
+          fit: "oversize",
+          camera: "seated_three_quarter",
+          lighting: "afternoon_cafe",
+          audio: "ambient",
+          duration: 8,
+          prompt: "Candid direct across-the-table smartphone clip seated at a casual wooden table inside an airy Vietnamese neighborhood cafe during warm late-afternoon window daylight (NO mirror, BOTH hands completely free with NO phone in hand). Framed from waist up in crisp deep focus, she rests one empty forearm lightly on the table edge, smooths the sleeve cuff with her other hand, and turns slightly toward the window light."
+        }
+      ];
+
+      const MODEL_SPECS = {
+        "gemini-omni-1.2-flash": {
+          id: "gemini-omni-1.2-flash",
+          label: "Google Flow · Omni Flash 1.2",
+          badge: "Chuẩn API Key · 3–15s · 360p–4K",
+          family: "omni",
+          vertex_only: false,
+          aspect_ratios: ["9:16", "16:9"],
+          resolutions: ["360p", "720p", "1080p", "4k"],
+          duration_mode: "range",
+          min_duration: 3,
+          max_duration: 15,
+          default_duration: 8,
+          high_res_requires_8s: false,
+          max_reference_images: 6,
+          supports_extend: true
+        },
+        "veo-3.1-fast-generate-001": {
+          id: "veo-3.1-fast-generate-001",
+          label: "Google Flow · Veo 3.1 Fast",
+          badge: "Nhanh · Âm thanh gốc",
+          family: "veo",
+          vertex_only: true,
+          aspect_ratios: ["9:16", "16:9"],
+          resolutions: ["720p", "1080p", "4k"],
+          duration_mode: "discrete",
+          allowed_durations: [4, 6, 8],
+          default_duration: 8,
+          high_res_requires_8s: true,
+          max_reference_images: 3,
+          supports_extend: false
+        },
+        "veo-3.1-generate-001": {
+          id: "veo-3.1-generate-001",
+          label: "Google Flow · Veo 3.1 Flagship",
+          badge: "Chất lượng cao nhất",
+          family: "veo",
+          vertex_only: true,
+          aspect_ratios: ["9:16", "16:9"],
+          resolutions: ["720p", "1080p", "4k"],
+          duration_mode: "discrete",
+          allowed_durations: [4, 6, 8],
+          default_duration: 8,
+          high_res_requires_8s: true,
+          max_reference_images: 3,
+          supports_extend: false
+        },
+        "veo-3.1-lite-generate-001": {
+          id: "veo-3.1-lite-generate-001",
+          label: "Google Flow · Veo 3.1 Lite",
+          badge: "Tiết kiệm · Tối đa 1080p",
+          family: "veo",
+          vertex_only: true,
+          aspect_ratios: ["9:16", "16:9"],
+          resolutions: ["720p", "1080p"],
+          duration_mode: "discrete",
+          allowed_durations: [4, 6, 8],
+          default_duration: 8,
+          high_res_requires_8s: true,
+          max_reference_images: 3,
+          supports_extend: false
+        }
+      };
+
+      const state = {
+        isFileMode: window.location.protocol === "file:",
+        bridgeOnline: false,
+        isDirectMode: false,
+        directApiKey: "",
+        directCancelRequested: false,
+        activePresetId: "mirror_tryon",
+        activePresetGroup: "all",
+        activePasteSlot: "face",
+        images: { face: null, garment: null, scene: null },
+        model: "gemini-omni-1.2-flash",
+        pipelineMode: "ingredients_r2v",
+        aspectRatio: "9:16",
+        resolution: "1080p",
+        duration: 8,
+        currentJobId: null,
+        pollTimer: null,
+        lastResult: null,
+        lastAnalyzedPrompt: "",
+        activeAuthTab: "google_login",
+        useVertex: false,
+        oauthClientConfigured: false,
+        oauthClientIdDirty: false,
+        oauthSecretDirty: false,
+        oauthSecretValid: true
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("mobileToast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("is-visible");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("is-visible"), 3200);
+      }
+
+      async function copyTextSafe(text) {
+        if (!text) return false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch {
+          // Fall back to execCommand for iOS Safari / restricted mobile contexts.
+        }
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand("copy");
+          ta.remove();
+          return Boolean(ok);
+        } catch {
+          return false;
+        }
+      }
+
+      function maskSecretPreview(val) {
+        const s = String(val || "").trim();
+        if (!s) return "";
+        if (s.length <= 8) return "****";
+        return `${s.slice(0, 4)}...${s.slice(-4)}`;
+      }
+
+      function loadDirectApiKey() {
+        try {
+          return (localStorage.getItem(DIRECT_API_KEY_STORAGE) || "").trim();
+        } catch {
+          return "";
+        }
+      }
+
+      function saveDirectApiKey(key, persist) {
+        state.directApiKey = String(key || "").trim();
+        try {
+          if (persist && state.directApiKey) {
+            localStorage.setItem(DIRECT_API_KEY_STORAGE, state.directApiKey);
+          } else if (!persist) {
+            localStorage.removeItem(DIRECT_API_KEY_STORAGE);
+          }
+        } catch {
+          // Ignore storage quota / private mode restrictions.
+        }
+      }
+
+      function buildDirectAuthSummary() {
+        const hasKey = Boolean(state.directApiKey);
+        return {
+          connected: hasKey,
+          auth_mode: hasKey ? "api_key" : "none",
+          has_api_key: hasKey,
+          api_key_masked: maskSecretPreview(state.directApiKey),
+          oauth_logged_in: false,
+          oauth_client_configured: false,
+          oauth_secret_valid: true,
+          oauth_secret_issue: "",
+          use_gcloud_cli: false,
+          use_vertex: false,
+          project_id: "",
+          location: "us-central1",
+          gcloud: { installed: false, account: "", project: "" }
+        };
+      }
+
+      function isTransientOverloadMsg(msg) {
+        const low = String(msg || "").toLowerCase();
+        return ["http 503", "http 500", "http 502", "http 504", "high demand", "overloaded", "unavailable", "try again later"].some((t) => low.includes(t));
+      }
+
+      function formatDirectError(msg) {
+        const text = String(msg || "");
+        if (text.includes("limit: 0") && text.includes("Free Tier")) {
+          return "API Key hiện đang ở bậc Free Tier (Google khóa 0 lượt/ngày cho model xuất ảnh/video trực tiếp). Bạn vẫn dùng miễn phí nút '✨ AI Đọc Mẫu Áo & Viết Prompt (Free Tier)' rồi bấm 'Mở Google Flow Web + Copy Prompt' ngay trên điện thoại, hoặc bật Billing tại aistudio.google.com/apikey.";
+        }
+        if (isTransientOverloadMsg(text)) {
+          return `Máy chủ AI Free Tier của Google đang quá tải tạm thời (HTTP 503 — không phải lỗi khóa API). Hãy đợi 5–10 giây rồi bấm lại, hoặc bấm 'Mở Google Flow Web + Copy Prompt' dùng Prompt KOC chuẩn dựng sẵn. Chi tiết: ${text}`;
+        }
+        return text;
+      }
+
+      function stripDataUrlBase64(dataUrl) {
+        const raw = String(dataUrl || "").trim();
+        if (raw.startsWith("data:")) {
+          const commaIdx = raw.indexOf(",");
+          return commaIdx >= 0 ? raw.slice(commaIdx + 1) : raw;
+        }
+        return raw;
+      }
+
+      function extractInteractionTextDirect(resp) {
+        if (!resp || typeof resp !== "object") return "";
+        if (typeof resp.output_text === "string" && resp.output_text.trim()) return resp.output_text.trim();
+        const chunks = [];
+        for (const step of (resp.steps || [])) {
+          if (!step || (step.type && step.type !== "model_output")) continue;
+          for (const item of (step.content || [])) {
+            if (item && item.type === "text" && typeof item.text === "string") chunks.push(item.text);
+          }
+        }
+        for (const out of (resp.outputs || [])) {
+          if (out && out.type === "text" && typeof out.text === "string") chunks.push(out.text);
+        }
+        return chunks.join("\n").trim();
+      }
+
+      function extractInteractionMediaDirect(resp, targetType) {
+        if (!resp || typeof resp !== "object") return null;
+        if (targetType === "video" && resp.output_video && typeof resp.output_video === "object") return resp.output_video;
+        if (targetType === "image" && resp.output_image && typeof resp.output_image === "object") return resp.output_image;
+        const steps = resp.steps || [];
+        for (let i = steps.length - 1; i >= 0; i -= 1) {
+          const step = steps[i];
+          if (!step || (step.type && step.type !== "model_output")) continue;
+          const content = step.content || [];
+          for (let j = content.length - 1; j >= 0; j -= 1) {
+            if (content[j] && content[j].type === targetType) return content[j];
+          }
+        }
+        const outputs = resp.outputs || [];
+        for (let i = outputs.length - 1; i >= 0; i -= 1) {
+          if (outputs[i] && outputs[i].type === targetType) return outputs[i];
+        }
+        return null;
+      }
+
+      async function directGeminiJson(url, method, payload, apiKey) {
+        const headers = { "Accept": "application/json", "x-goog-api-key": apiKey };
+        const opts = { method, headers };
+        if (payload !== null && payload !== undefined) {
+          headers["Content-Type"] = "application/json";
+          opts.body = JSON.stringify(payload);
+        }
+        const res = await fetch(url, opts);
+        const text = await res.text();
+        let data = {};
+        try {
+          data = text ? JSON.parse(text) : {};
+        } catch {
+          data = { error: { message: text } };
+        }
+        if (!res.ok) {
+          const msg = (data && data.error && data.error.message) || data.error || text || `HTTP ${res.status}`;
+          throw new Error(`HTTP ${res.status}: ${msg}`);
+        }
+        return data;
+      }
+
+      function sleepMs(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      async function directAnalyzeGarment(payload, apiKey) {
+        const inputParts = [];
+        const roles = [];
+        let idx = 1;
+        if (payload.face_image) {
+          inputParts.push({ type: "image", data: stripDataUrlBase64(payload.face_image.data), mime_type: payload.face_image.mime_type });
+          roles.push(`Image ${idx} = Face / model identity reference`);
+          idx += 1;
+        }
+        if (payload.garment_image) {
+          inputParts.push({ type: "image", data: stripDataUrlBase64(payload.garment_image.data), mime_type: payload.garment_image.mime_type });
+          roles.push(`Image ${idx} = Apparel / shirt product reference`);
+          idx += 1;
+        }
+        if (payload.scene_image) {
+          inputParts.push({ type: "image", data: stripDataUrlBase64(payload.scene_image.data), mime_type: payload.scene_image.mime_type });
+          roles.push(`Image ${idx} = Background / environment reference`);
+        }
+
+        const userNote = String(payload.prompt || "").trim();
+        const analysisPrompt = [
+          "You are a fashion e-commerce apparel analyst extracting pure garment details from product/model photos for Google Flow (Ingredients to Video).",
+          `Uploaded image mapping: ${roles.join("; ")}.`,
+          "Inspect ONLY the apparel and person styling carefully and return ONLY valid JSON matching the schema:",
+          "1. `garment_category`: pick the closest from [tshirt, polo, shirt, hoodie, jacket, dress].",
+          "2. `garment_fit`: pick the closest from [oversize, regular, slim, croptop].",
+          "3. `garment_summary_vi`: 1-2 concise Vietnamese sentences summarizing what you actually see on the shirt/outfit (exact color, fabric texture, collar, sleeve length, bows/ruching, visible print/logo text or plain surface) and model.",
+          "4. `action_and_garment_prompt_en`: a natural English garment-and-styling description (40-75 words) covering exact visible fabric texture, exact color shade, neckline/collar, sleeve cut, ruching/bows/buttons, exact visible print/text (never invent logos not present in the image; if plain, state solid unprinted fabric), plus suggested matching casual bottoms and footwear.",
+          userNote ? `- Incorporate user styling note if relevant: (${userNote}).` : "",
+          "STRICTLY FORBIDDEN in `action_and_garment_prompt_en`: DO NOT mention any mirror, apartment hallway, room, cafe, street, elevator, tripod, camera angle, or holding a phone/smartphone in hand (those filming parameters are controlled separately by the user's selected video preset). Also FORBIDDEN: 'studio backdrop', 'softbox', 'commercial showcase', 'cinematic bokeh', 'smiles warmly at the camera', 'glamorous TV pose', or deprecated tags like <IMAGE_REF_1>."
+        ].filter(Boolean).join("\n");
+        inputParts.push({ type: "text", text: analysisPrompt });
+
+        const schema = {
+          type: "object",
+          properties: {
+            garment_category: { type: "string", enum: ["tshirt", "polo", "shirt", "hoodie", "jacket", "dress"] },
+            garment_fit: { type: "string", enum: ["oversize", "regular", "slim", "croptop"] },
+            garment_summary_vi: { type: "string" },
+            action_and_garment_prompt_en: { type: "string" }
+          },
+          required: ["garment_category", "garment_fit", "garment_summary_vi", "action_and_garment_prompt_en"]
+        };
+
+        let lastErr = null;
+        for (let mIdx = 0; mIdx < DIRECT_VISION_MODELS.length; mIdx += 1) {
+          const candidate = DIRECT_VISION_MODELS[mIdx];
+          const maxAttempts = mIdx === 0 ? 3 : 2;
+          const delays = mIdx === 0 ? [1200, 2500] : [1000];
+          const body = { model: candidate, input: inputParts };
+          if (!candidate.startsWith("gemma-")) {
+            body.response_format = { type: "text", mime_type: "application/json", schema };
+          }
+          for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+            try {
+              const resp = await directGeminiJson(
+                "https://generativelanguage.googleapis.com/v1beta/interactions",
+                "POST",
+                body,
+                apiKey
+              );
+              const rawText = extractInteractionTextDirect(resp);
+              if (!rawText) throw new Error(`Model ${candidate} trả về kết quả rỗng.`);
+              const cleaned = rawText.trim().replace(new RegExp("^\\x60{3}(?:json)?\\s*|\\s*\\x60{3}$", "gi"), "");
+              let obj;
+              try {
+                obj = JSON.parse(cleaned);
+              } catch {
+                const match = cleaned.match(/\{[\s\S]*\}/);
+                if (!match) throw new Error(`Model ${candidate} trả về JSON không hợp lệ.`);
+                obj = JSON.parse(match[0]);
+              }
+              if (!obj || !obj.action_and_garment_prompt_en) {
+                throw new Error(`Model ${candidate} thiếu trường mô tả áo.`);
+              }
+              return {
+                ok: true,
+                used_model: candidate,
+                garment_category: obj.garment_category || payload.garment_category || "tshirt",
+                garment_fit: obj.garment_fit || payload.garment_fit || "regular",
+                garment_summary_vi: String(obj.garment_summary_vi || "").trim(),
+                action_prompt: String(obj.action_and_garment_prompt_en || "").trim()
+              };
+            } catch (err) {
+              lastErr = err;
+              if (isTransientOverloadMsg(err.message) && attempt + 1 < maxAttempts) {
+                await sleepMs(delays[Math.min(attempt, delays.length - 1)]);
+                continue;
+              }
+              break;
+            }
+          }
+        }
+        throw new Error(formatDirectError(lastErr ? lastErr.message : "Không thể phân tích mẫu áo."));
+      }
+
+      async function directTryonPreview(payload, apiKey) {
+        const inputParts = [];
+        if (payload.face_image) inputParts.push({ type: "image", data: stripDataUrlBase64(payload.face_image.data), mime_type: payload.face_image.mime_type });
+        if (payload.garment_image) inputParts.push({ type: "image", data: stripDataUrlBase64(payload.garment_image.data), mime_type: payload.garment_image.mime_type });
+        if (payload.scene_image) inputParts.push({ type: "image", data: stripDataUrlBase64(payload.scene_image.data), mime_type: payload.scene_image.mime_type });
+        inputParts.push({
+          type: "text",
+          text: `Raw unedited iPhone 15 Pro full-body photo in ${payload.aspect_ratio} aspect ratio. Dress the exact person from the first image in the exact garment from the second image, preserving exact fabric color, collar, seams, bows/ruching, and printed graphics/logo intact, paired with simple everyday casual trousers and sneakers. Deep depth of field 24mm smartphone lens, realistic skin texture and daylight.`
+        });
+        const resp = await directGeminiJson(
+          "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "POST",
+          { model: "gemini-nano-banana-2.1", input: inputParts, response_format: { type: "image" } },
+          apiKey
+        );
+        const imgPart = extractInteractionMediaDirect(resp, "image");
+        if (!imgPart || !imgPart.data) throw new Error("Nano Banana 2.1 không trả về ảnh ghép.");
+        const mime = imgPart.mime_type || "image/png";
+        return { tryon_url: `data:${mime};base64,${imgPart.data}`, mime_type: mime, base64: imgPart.data };
+      }
+
+      async function directStartGeneration(payload, apiKey, extendFromInteractionId) {
+        state.directCancelRequested = false;
+        const logLines = [];
+        const addLog = (msg) => {
+          logLines.push(`[${new Date().toLocaleTimeString()}] ${msg}`);
+          const logEl = $("jobLogList");
+          logEl.innerHTML = "";
+          logLines.forEach((line) => {
+            const li = document.createElement("li");
+            li.textContent = line;
+            logEl.appendChild(li);
+          });
+          logEl.scrollTop = logEl.scrollHeight;
+        };
+
+        let tryonImg = null;
+        if (payload.pipeline_mode === "tryon_i2v" && !extendFromInteractionId) {
+          $("progressTitle").textContent = "Đang ghép ảnh mặc thử (Nano Banana 2.1)...";
+          addLog("Đang tạo ảnh mặc thử trước từ trình duyệt...");
+          tryonImg = await directTryonPreview(payload, apiKey);
+          $("tryonStripImg").src = tryonImg.tryon_url;
+          $("tryonDownloadLink").href = tryonImg.tryon_url;
+          $("tryonStrip").classList.add("is-visible");
+          addLog("Đã ghép xong ảnh mặc thử.");
+        }
+
+        const promptText = extendFromInteractionId
+          ? `Extend this video. ${payload.prompt || "Continue the clip naturally keeping identical face, outfit, and room lighting."}`
+          : buildLocalComposedPrompt();
+
+        const inputParts = [];
+        if (!extendFromInteractionId) {
+          if (tryonImg) {
+            inputParts.push({ type: "image", data: tryonImg.base64, mime_type: tryonImg.mime_type });
+            if (payload.garment_image) inputParts.push({ type: "image", data: stripDataUrlBase64(payload.garment_image.data), mime_type: payload.garment_image.mime_type });
+          } else {
+            if (payload.face_image) inputParts.push({ type: "image", data: stripDataUrlBase64(payload.face_image.data), mime_type: payload.face_image.mime_type });
+            if (payload.garment_image) inputParts.push({ type: "image", data: stripDataUrlBase64(payload.garment_image.data), mime_type: payload.garment_image.mime_type });
+            if (payload.scene_image) inputParts.push({ type: "image", data: stripDataUrlBase64(payload.scene_image.data), mime_type: payload.scene_image.mime_type });
+          }
+        }
+        inputParts.push({ type: "text", text: promptText });
+
+        const reqBody = {
+          model: "gemini-omni-1.2-flash",
+          input: inputParts,
+          background: true,
+          response_format: {
+            type: "video",
+            resolution: payload.resolution || "1080p",
+            aspect_ratio: payload.aspect_ratio || "9:16",
+            duration_seconds: Math.max(3, Math.min(15, Number(payload.duration || 8)))
+          }
+        };
+        if (extendFromInteractionId) {
+          reqBody.previous_interaction_id = extendFromInteractionId;
+        }
+
+        $("progressTitle").textContent = "Đang gửi lệnh tới Google Flow (Omni Flash 1.2)...";
+        addLog("Đang khởi tạo tác vụ render trực tiếp trên Gemini API...");
+        let interaction = await directGeminiJson(
+          "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "POST",
+          reqBody,
+          apiKey
+        );
+        const intId = interaction.id || interaction.name || "";
+        addLog(`Đã nhận mã tác vụ: ${intId || "inline"}`);
+
+        const startedAt = Date.now();
+        while (interaction.status && !["completed", "failed", "cancelled"].includes(interaction.status)) {
+          if (state.directCancelRequested) throw new Error("Đã hủy tác vụ theo yêu cầu.");
+          if (Date.now() - startedAt > 600000) throw new Error("Hết thời gian chờ Google Flow render video.");
+          $("progressTitle").textContent = `Google Flow đang render (${interaction.status})...`;
+          addLog(`Trạng thái render: ${interaction.status}...`);
+          await sleepMs(4500);
+          interaction = await directGeminiJson(
+            `https://generativelanguage.googleapis.com/v1beta/interactions/${encodeURIComponent(intId)}`,
+            "GET",
+            null,
+            apiKey
+          );
+        }
+
+        if (interaction.status === "failed" || interaction.status === "cancelled") {
+          const errMsg = (interaction.error && interaction.error.message) || interaction.error || "Tác vụ render thất bại.";
+          throw new Error(String(errMsg));
+        }
+
+        const vidPart = extractInteractionMediaDirect(interaction, "video");
+        if (!vidPart) throw new Error("Google Flow không trả về dữ liệu video.");
+
+        let blob;
+        if (vidPart.data) {
+          const bin = atob(vidPart.data);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+          blob = new Blob([bytes], { type: vidPart.mime_type || "video/mp4" });
+        } else if (vidPart.uri) {
+          let dlUrl = vidPart.uri;
+          const fm = String(vidPart.uri).match(/files\/([A-Za-z0-9_\-]+)/);
+          if (fm) {
+            const fileId = fm[1];
+            addLog("Đang chờ Google Files đóng gói tệp MP4...");
+            for (let t = 0; t < 45; t += 1) {
+              if (state.directCancelRequested) throw new Error("Đã hủy tác vụ theo yêu cầu.");
+              const meta = await directGeminiJson(
+                `https://generativelanguage.googleapis.com/v1beta/files/${encodeURIComponent(fileId)}`,
+                "GET",
+                null,
+                apiKey
+              );
+              const fState = (meta.file && meta.file.state) || meta.state;
+              if (fState === "ACTIVE") break;
+              if (fState === "FAILED") throw new Error("Đóng gói video MP4 thất bại.");
+              await sleepMs(3500);
+            }
+            dlUrl = `https://generativelanguage.googleapis.com/v1beta/files/${encodeURIComponent(fileId)}:download?alt=media`;
+          }
+          addLog("Đang tải video MP4 về trình duyệt...");
+          const dlRes = await fetch(dlUrl, { headers: { "x-goog-api-key": apiKey } });
+          if (!dlRes.ok) throw new Error(`Không tải được tệp MP4 (HTTP ${dlRes.status}).`);
+          blob = await dlRes.blob();
+        } else {
+          throw new Error("Không tìm thấy dữ liệu video trả về.");
+        }
+
+        const blobUrl = URL.createObjectURL(blob);
+        const rec = {
+          id: `mobile_${Date.now()}`,
+          model: "gemini-omni-1.2-flash",
+          family: "omni",
+          aspect_ratio: payload.aspect_ratio || "9:16",
+          resolution: payload.resolution || "1080p",
+          duration: payload.duration || 8,
+          size_kb: Math.max(1, Math.round(blob.size / 1024)),
+          video_url: blobUrl,
+          tryon_url: tryonImg ? tryonImg.tryon_url : null,
+          interaction_id: intId || null,
+          prompt: promptText
+        };
+        addLog("Hoàn tất! Sẵn sàng xem và tải video MP4.");
+        return rec;
+      }
+
+      function apiBase() {
+        return state.isFileMode ? LOCAL_BRIDGE_URL : "";
+      }
+
+      async function apiFetch(path, options) {
+        const res = await fetch(apiBase() + path, options);
+        const text = await res.text();
+        let data = {};
+        try {
+          data = text ? JSON.parse(text) : {};
+        } catch {
+          data = { error: text };
+        }
+        if (!res.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        return data;
+      }
+
+      function showFormError(msg) {
+        const el = $("formErrorBanner");
+        if (!msg) {
+          el.textContent = "";
+          el.classList.remove("is-visible");
+          return;
+        }
+        el.textContent = msg;
+        el.classList.add("is-visible");
+      }
+
+      function getActivePreset() {
+        return PRESETS.find((p) => p.id === state.activePresetId) || PRESETS[0];
+      }
+
+      function renderPresetFilters() {
+        const bar = $("presetFilterBar");
+        if (!bar) return;
+        bar.innerHTML = "";
+        PRESET_GROUPS.forEach((grp) => {
+          const count = grp.id === "all"
+            ? PRESETS.length
+            : PRESETS.filter((p) => p.group === grp.id).length;
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "filter-chip" + (state.activePresetGroup === grp.id ? " is-active" : "");
+          chip.setAttribute("role", "tab");
+          chip.setAttribute("aria-selected", String(state.activePresetGroup === grp.id));
+          chip.textContent = `${grp.label} (${count})`;
+          chip.addEventListener("click", () => {
+            state.activePresetGroup = grp.id;
+            renderPresets();
+          });
+          bar.appendChild(chip);
+        });
+      }
+
+      function renderPresets() {
+        renderPresetFilters();
+        const grid = $("presetGrid");
+        grid.innerHTML = "";
+        const visiblePresets = state.activePresetGroup === "all"
+          ? PRESETS
+          : PRESETS.filter((p) => p.group === state.activePresetGroup);
+        $("presetCountHint").textContent = `${visiblePresets.length}/${PRESETS.length} mẫu chuẩn KOC`;
+        visiblePresets.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "preset-card" + (p.id === state.activePresetId ? " is-active" : "");
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", String(p.id === state.activePresetId));
+          btn.innerHTML = `
+            <div class="preset-name">
+              <span>${p.name}</span>
+              <span class="preset-tag">${p.tag}</span>
+            </div>
+            <div class="preset-desc">${p.desc}</div>
+          `;
+          btn.addEventListener("click", () => applyPreset(p.id));
+          grid.appendChild(btn);
+        });
+      }
+
+      function applyPreset(presetId) {
+        state.activePresetId = presetId;
+        const p = getActivePreset();
+        $("garmentCategory").value = p.category;
+        $("garmentFit").value = p.fit;
+        $("cameraMove").value = p.camera;
+        $("lightingStyle").value = p.lighting;
+        $("audioMode").value = p.audio;
+        setDurationValue(p.duration);
+        renderPresets();
+        updatePromptPreview();
+      }
+
+      function renderModelOptions() {
+        const sel = $("modelSelect");
+        const prev = state.model;
+        sel.innerHTML = "";
+        Object.values(MODEL_SPECS).forEach((m) => {
+          const opt = document.createElement("option");
+          opt.value = m.id;
+          opt.textContent = (m.vertex_only && !state.useVertex)
+            ? `${m.label} (Cần Vertex AI OAuth · tự chuyển Omni nếu dùng API Key)`
+            : m.label;
+          sel.appendChild(opt);
+        });
+        sel.value = MODEL_SPECS[prev] ? prev : "gemini-omni-1.2-flash";
+      }
+
+      function getCurrentModelSpec() {
+        return MODEL_SPECS[state.model] || MODEL_SPECS["gemini-omni-1.2-flash"];
+      }
+
+      function setDurationValue(sec) {
+        const spec = getCurrentModelSpec();
+        let val = Number(sec) || spec.default_duration;
+        if (spec.duration_mode === "range") {
+          val = Math.max(spec.min_duration, Math.min(spec.max_duration, Math.round(val)));
+        } else {
+          if (!spec.allowed_durations.includes(val)) {
+            val = spec.allowed_durations[spec.allowed_durations.length - 1];
+          }
+          if (spec.high_res_requires_8s && (state.resolution === "1080p" || state.resolution === "4k")) {
+            val = 8;
+          }
+        }
+        state.duration = val;
+        syncModelConstraintsUI();
+      }
+
+      function syncModelConstraintsUI() {
+        const spec = getCurrentModelSpec();
+        $("modelBadgeText").textContent = spec.badge;
+
+        // Resolutions
+        document.querySelectorAll("#resolutionGroup .seg-btn").forEach((btn) => {
+          const r = btn.dataset.res;
+          const allowed = spec.resolutions.includes(r);
+          btn.disabled = !allowed;
+          if (!allowed && state.resolution === r) {
+            state.resolution = spec.resolutions.includes("1080p") ? "1080p" : spec.resolutions[spec.resolutions.length - 1];
+          }
+          btn.classList.toggle("is-active", state.resolution === r);
+        });
+
+        // Veo 1080p/4K constraint
+        const lockedTo8s = Boolean(
+          spec.high_res_requires_8s && (state.resolution === "1080p" || state.resolution === "4k")
+        );
+        if (lockedTo8s) {
+          state.duration = 8;
+        }
+
+        const slider = $("durationSlider");
+        const quickBox = $("durationQuickPills");
+        quickBox.innerHTML = "";
+
+        if (spec.duration_mode === "range") {
+          slider.min = String(spec.min_duration);
+          slider.max = String(spec.max_duration);
+          slider.step = "1";
+          slider.disabled = false;
+          state.duration = Math.max(spec.min_duration, Math.min(spec.max_duration, state.duration));
+          slider.value = String(state.duration);
+          $("durationRuleHint").textContent = `${spec.label} hỗ trợ ${spec.min_duration}–${spec.max_duration}s`;
+
+          [5, 8, 10, 12, 15].forEach((d) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "seg-btn" + (state.duration === d ? " is-active" : "");
+            b.textContent = `${d}s`;
+            b.addEventListener("click", () => setDurationValue(d));
+            quickBox.appendChild(b);
+          });
+        } else {
+          slider.min = "4";
+          slider.max = "8";
+          slider.step = "2";
+          slider.disabled = lockedTo8s;
+          if (!spec.allowed_durations.includes(state.duration)) {
+            state.duration = spec.default_duration;
+          }
+          slider.value = String(state.duration);
+          $("durationRuleHint").textContent = "Veo 3.1 hỗ trợ 4s / 6s / 8s";
+
+          spec.allowed_durations.forEach((d) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "seg-btn" + (state.duration === d ? " is-active" : "");
+            b.textContent = `${d}s`;
+            b.disabled = lockedTo8s && d !== 8;
+            b.addEventListener("click", () => setDurationValue(d));
+            quickBox.appendChild(b);
+          });
+        }
+
+        $("durationBadge").textContent = `${state.duration}s`;
+        const note = $("constraintNote");
+        if (lockedTo8s) {
+          note.textContent = `Lưu ý Google Flow: ${spec.id} ở độ phân giải ${state.resolution.toUpperCase()} yêu cầu thời lượng cố định 8 giây.`;
+          note.classList.add("is-visible");
+        } else {
+          note.textContent = "";
+          note.classList.remove("is-visible");
+        }
+      }
+
+      function getCameraStyleMode(cameraMove) {
+        if (cameraMove === "mirror_full" || cameraMove === "elevator_mirror_pov" || cameraMove === "detail_to_full") {
+          return "mirror";
+        }
+        if (cameraMove === "top_down_flatlay") return "flatlay";
+        if (cameraMove === "seated_three_quarter") return "seated";
+        return "direct";
+      }
+
+      function buildLocalComposedPrompt() {
+        const preset = getActivePreset();
+        const catMap = {
+          tshirt: "t-shirt",
+          polo: "polo shirt",
+          shirt: "button-up shirt",
+          hoodie: "hoodie / sweatshirt",
+          jacket: "jacket / outerwear",
+          dress: "dress / outfit set"
+        };
+        const fitMap = {
+          oversize: "relaxed oversized fit with natural drape",
+          regular: "classic regular fit",
+          slim: "tailored slim fit",
+          croptop: "cropped waist-length fit"
+        };
+        const camMap = {
+          mirror_full: "fixed full-body head-to-toe mirror selfie POV captured on an iPhone 15 Pro 24mm lens, rounded brass-framed full-length standing mirror framing the entire body from head to shoes, deep depth of field with background hallway fully in focus",
+          low_angle_up: "low-angle smartphone placed near knee height angled gently upward to elongate legs and show full outfit silhouette, 24mm lens with deep depth of field",
+          eye_level_tripod: "locked chest-to-eye-level tripod smartphone full-body vertical frame from 2.2 meters away, true-to-life body proportions with 24mm lens deep focus",
+          fabric_pull_test: "handheld smartphone starting close on the garment fabric weave, stitching, and gentle hand stretch test, then smoothly pulling back to three-quarter and full-body view, deep focus",
+          elevator_mirror_pov: "handheld iPhone mirror selfie inside a brushed metal residential apartment elevator mirror framing the outfit naturally from head to knees, 24mm deep focus",
+          top_down_flatlay: "locked 90-degree overhead top-down smartphone shot looking straight down at the garment laid neatly on a light linen bedsheet or wooden table, sharp deep focus, no face shown",
+          seated_three_quarter: "casual handheld smartphone seated across a small neighborhood coffee table at eye level, three-quarter framing with 24mm deep depth of field",
+          static_pose: "locked smartphone full-body vertical frame from 2.5 meters away, 24mm lens with deep depth of field and zero artificial background blur",
+          walk_follow: "casual handheld smartphone tracking shot from full-body distance with subtle natural walking sway, 24mm lens deep focus",
+          detail_to_full: "casual handheld smartphone starting briefly on real garment fabric texture and stepping back smoothly to a full-body mirror reflection, deep depth of field",
+          orbit_360: "casual handheld smartphone gently shifting from front to 45-degree side silhouette from full-body distance, 24mm lens deep depth of field",
+          push_in: "gentle casual handheld smartphone step slightly closer from full-body to three-quarter framing in natural daylight, deep focus"
+        };
+        const lightMap = {
+          apartment_daylight: "flat natural indoor Vietnamese apartment ceiling lighting blended with soft morning sunlight streaming through sheer white window curtains onto glossy grey porcelain floor tiles, authentic unedited smartphone auto-exposure",
+          cozy_room: "everyday lived-in bedroom ambient light with soft side window daylight, authentic unedited smartphone exposure",
+          morning_sun: "natural everyday morning outdoor daylight with realistic soft street shadows and unedited smartphone exposure",
+          lobby_daylight: "bright modern Vietnamese apartment glass lobby and shaded outdoor walkway daylight with realistic natural reflections and unedited smartphone exposure",
+          elevator_overhead: "real residential elevator cool-neutral overhead ceiling panel lighting with subtle stainless-steel reflections and authentic unedited smartphone auto-exposure",
+          afternoon_cafe: "warm natural late-afternoon side window sunlight inside a casual Vietnamese neighborhood coffee shop with realistic shadows and unedited smartphone exposure",
+          shop_fitting: "everyday boutique fitting room overhead warm lighting with natural reflections and realistic skin tone",
+          studio_clean: "flat natural indoor Vietnamese apartment ceiling lighting blended with soft morning sunlight streaming through sheer white window curtains onto glossy grey porcelain floor tiles, authentic unedited smartphone auto-exposure",
+          neon_street: "everyday evening city street ambient lighting captured on a smartphone camera with realistic grain"
+        };
+        const audioMap = {
+          mute: "No spoken dialogue. No sound effects. Quiet natural room tone.",
+          upbeat_bgm: "Soft trendy Vietnamese TikTok background music beat. No spoken dialogue.",
+          ambient: "Soft natural everyday indoor or street ambient room tone. No spoken dialogue."
+        };
+
+        const garmentName = catMap[$("garmentCategory").value] || "garment";
+        const fitDesc = fitMap[$("garmentFit").value] || "natural fit";
+        const cameraMove = $("cameraMove").value || "mirror_full";
+        const styleMode = getCameraStyleMode(cameraMove);
+        const hasFace = Boolean(state.images.face);
+        const hasGarment = Boolean(state.images.garment);
+        const hasScene = Boolean(state.images.scene);
+        const hasPresetDir = Boolean(preset && preset.prompt);
+
+        const parts = [
+          `Raw unedited iPhone 15 Pro everyday UGC video in ${state.aspectRatio} format:`
+        ];
+        if (state.pipelineMode === "tryon_i2v") {
+          parts.push("Use the first image as the exact starting frame, preserving the person's identity, face, and full-body outfit.");
+          if (hasGarment) {
+            parts.push(`Maintain the exact ${garmentName} color, print, stitching, and ${fitDesc} consistent with the second garment reference image throughout all movement.`);
+          }
+        } else if (styleMode === "flatlay") {
+          const refLabel = (hasFace && hasGarment) ? "second reference image" : "reference image";
+          if (hasGarment) {
+            parts.push(`overhead 90-degree flat-lay product styling clip showing only the creator's hands presenting the exact ${garmentName} (${fitDesc}) from the ${refLabel}, with no face and no standing body in frame.`);
+          } else {
+            parts.push(`overhead 90-degree flat-lay product styling clip showing only the creator's hands neatly presenting a folded ${garmentName} (${fitDesc}), with no face and no standing body in frame.`);
+          }
+        } else {
+          let leadPrefix = "direct third-person full-body everyday outfit clip (filmed directly by a camera, NOT through a mirror, subject NOT holding a phone)";
+          let bottomSuffix = ", paired with simple everyday casual bottoms and sneakers";
+          if (styleMode === "seated") {
+            leadPrefix = "seated three-quarter everyday lifestyle clip (hands completely free with no phone in hand and no mirror)";
+            bottomSuffix = "";
+          } else if (styleMode === "mirror") {
+            leadPrefix = "head-to-toe full-body mirror try-on clip";
+          }
+          const defaultEnv = (hasScene || hasPresetDir) ? "" : " inside an ordinary everyday indoor setting";
+
+          if (hasFace && hasGarment && hasScene) {
+            parts.push(`${leadPrefix} where the person with the exact facial identity, hair, and skin tone from the first reference image wears the exact ${garmentName} (${fitDesc}) from the second reference image inside the real environment shown in the third reference image.`);
+          } else if (hasFace && hasGarment) {
+            parts.push(`${leadPrefix} where the person with the exact facial identity, hair, and skin tone from the first reference image wears the exact ${garmentName} (${fitDesc}) from the second reference image${bottomSuffix}${defaultEnv}.`);
+          } else if (hasFace && hasScene) {
+            parts.push(`${leadPrefix} featuring the person with the exact facial identity from the first reference image inside the real environment from the second reference image.`);
+          } else if (hasGarment && hasScene) {
+            parts.push(`${leadPrefix} of a model wearing the exact ${garmentName} (${fitDesc}) from the first reference image inside the real environment from the second reference image.`);
+          } else if (hasFace) {
+            parts.push(`${leadPrefix} featuring the person with the exact facial identity from the reference image wearing a casual ${garmentName} (${fitDesc})${defaultEnv}.`);
+          } else if (hasGarment) {
+            parts.push(`${leadPrefix} featuring a model wearing the exact ${garmentName} (${fitDesc}) from the reference image${defaultEnv}.`);
+          }
+        }
+
+        if (hasGarment && $("lockGarmentDetail").checked) {
+          parts.push("Strictly preserve the garment's exact color shade, collar cut, fabric texture, seams, bows or ruching, and any printed text or graphic without warping or inventing extra logos.");
+        }
+        if (hasPresetDir) parts.push(preset.prompt);
+        const userPrompt = $("promptInput").value.trim();
+        if (userPrompt) parts.push(`Garment and styling details: ${userPrompt}`);
+
+        if (styleMode === "flatlay") {
+          parts.push("Only natural hands visible moving calmly over the garment; realistic skin texture and natural fabric folds.");
+        } else if (styleMode === "mirror") {
+          parts.push("Natural unposed everyday expression: relaxed subtle closed-lip expression, eyes glancing naturally at her phone screen in the mirror instead of staring fixedly into the lens, natural blinking, realistic skin texture. Strict prop continuity: one hand maintains a continuous, unbroken grip on the exact same smartphone throughout the entire clip without ever dropping, disappearing, morphing, or switching hands, turning no more than a gentle 35-degree angle while keeping the phone clearly visible.");
+        } else {
+          parts.push("Natural unposed everyday expression: relaxed subtle closed-lip expression, eyes glancing casually near or slightly off the camera lens, natural blinking, realistic skin texture. Both hands remain completely free and empty (never holding a smartphone) to gesture or smooth the garment naturally.");
+        }
+
+        parts.push(`Camera: ${camMap[cameraMove] || camMap.mirror_full}. Lighting: ${lightMap[$("lightingStyle").value] || lightMap.apartment_daylight}. Shot on 24mm smartphone camera with deep depth of field keeping the background sharp and natural, realistic fabric folds and gravity physics.`);
+        if ($("singleShotCheck").checked) {
+          const isStationary = ["eye_level_tripod", "static_pose", "low_angle_up", "top_down_flatlay"].includes(cameraMove);
+          parts.push(isStationary
+            ? "In a single continuous unbroken stationary tripod shot, no scene cuts."
+            : "In a single continuous unbroken smartphone shot, no scene cuts.");
+        }
+        parts.push(audioMap[$("audioMode").value]);
+        let neg = $("negativePromptInput").value.trim() || "No studio backdrop, no softbox lamps or lighting stands, no cinematic bokeh, no glossy CGI plastic skin, no frozen open-mouth smile staring into the lens, no commercial TV mannequin pose, no warped hands, no distorted logos or text, no watermarks.";
+        if (styleMode === "direct" || styleMode === "seated") {
+          neg = `${neg.replace(/[.\s]+$/, "")}, no mirror frame, no mirror reflection, no phone in hand, no smartphone appearing or disappearing.`;
+        } else if (styleMode === "flatlay") {
+          neg = `${neg.replace(/[.\s]+$/, "")}, no mirror frame, no mirror reflection, no phone in hand, no face, no full body.`;
+        } else if (styleMode === "mirror") {
+          neg = `${neg.replace(/[.\s]+$/, "")}, no disappearing or teleporting phone, no extra phone, no mutated fingers on phone.`;
+        }
+        parts.push(`Avoid: ${neg}`);
+        return parts.join(" ");
+      }
+
+      function updatePromptPreview() {
+        const built = buildLocalComposedPrompt();
+        $("composedPromptPreview").textContent = built;
+        state.lastAnalyzedPrompt = built;
+      }
+
+      function handleImageFile(slot, file) {
+        if (!file) return;
+        const lowerName = (file.name || "").toLowerCase();
+        const looksImage = (file.type && file.type.startsWith("image/")) ||
+          /\.(png|jpe?g|webp|avif|jfif|bmp|gif)$/i.test(lowerName);
+        if (!looksImage) {
+          showFormError("Vui lòng chọn tệp hình ảnh (PNG, JPG, WebP, AVIF...).");
+          return;
+        }
+        if (file.size > 25 * 1024 * 1024) {
+          showFormError("Ảnh vượt quá giới hạn 25MB.");
+          return;
+        }
+        showFormError("");
+
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxDim = 2048;
+            let targetW = img.naturalWidth || 1024;
+            let targetH = img.naturalHeight || 1024;
+            if (targetW > maxDim || targetH > maxDim) {
+              const scale = maxDim / Math.max(targetW, targetH);
+              targetW = Math.max(1, Math.round(targetW * scale));
+              targetH = Math.max(1, Math.round(targetH * scale));
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) {
+              throw new Error("Trình duyệt không hỗ trợ xử lý ảnh Canvas.");
+            }
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+
+            // Convert every input image (including disguised WebP/AVIF) to real PNG/JPEG bytes.
+            let dataUrl = canvas.toDataURL("image/png");
+            let finalMime = "image/png";
+            if (dataUrl.length > 8 * 1024 * 1024 * 1.37) {
+              dataUrl = canvas.toDataURL("image/jpeg", 0.94);
+              finalMime = "image/jpeg";
+            }
+
+            const b64Len = dataUrl.includes(",") ? dataUrl.split(",")[1].length : dataUrl.length;
+            const estBytes = Math.round((b64Len * 3) / 4);
+
+            state.images[slot] = {
+              name: file.name || `${slot}.${finalMime === "image/jpeg" ? "jpg" : "png"}`,
+              mime_type: finalMime,
+              data: dataUrl,
+              width: targetW,
+              height: targetH,
+              sizeKb: Math.max(1, Math.round(estBytes / 1024))
+            };
+            renderImageSlot(slot);
+            updatePromptPreview();
+          } catch (err) {
+            showFormError(err.message || "Không chuẩn hóa được tệp ảnh này.");
+          } finally {
+            URL.revokeObjectURL(objUrl);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objUrl);
+          showFormError(`Không giải mã được ảnh ${file.name || "đã chọn"}. Nếu bạn lưu ảnh từ web bị lỗi định dạng, hãy chuột phải vào ảnh chọn "Sao chép hình ảnh" rồi nhấn Ctrl+V.`);
+        };
+        img.src = objUrl;
+      }
+
+      function renderImageSlot(slot) {
+        const cap = slot.charAt(0).toUpperCase() + slot.slice(1);
+        const zone = $(`zone${cap}`);
+        const imgEl = $(`preview${cap}`);
+        const metaEl = $(`meta${cap}`);
+        const item = state.images[slot];
+        if (!item) {
+          zone.classList.remove("has-image");
+          imgEl.removeAttribute("src");
+          metaEl.innerHTML = "";
+          return;
+        }
+        zone.classList.add("has-image");
+        imgEl.src = item.data;
+        metaEl.innerHTML = `<span>${item.width}×${item.height}</span><span>${item.sizeKb} KB</span>`;
+      }
+
+      function clearImageSlot(slot) {
+        state.images[slot] = null;
+        const cap = slot.charAt(0).toUpperCase() + slot.slice(1);
+        $(`input${cap}`).value = "";
+        renderImageSlot(slot);
+        updatePromptPreview();
+      }
+
+      function setActivePasteSlot(slot) {
+        state.activePasteSlot = slot;
+        const names = { face: "Ảnh khuôn mặt", garment: "Ảnh mẫu áo", scene: "Ảnh bối cảnh" };
+        $("activeSlotLabel").textContent = `Ô dán hiện tại: ${names[slot]}`;
+      }
+
+      function setupDropzones() {
+        ["face", "garment", "scene"].forEach((slot) => {
+          const cap = slot.charAt(0).toUpperCase() + slot.slice(1);
+          const zone = $(`zone${cap}`);
+          const input = $(`input${cap}`);
+
+          zone.addEventListener("focus", () => setActivePasteSlot(slot));
+          zone.addEventListener("click", () => setActivePasteSlot(slot));
+          zone.querySelector(`[data-pick="${slot}"]`).addEventListener("click", () => {
+            setActivePasteSlot(slot);
+            input.click();
+          });
+          zone.querySelector(`[data-clear="${slot}"]`).addEventListener("click", (e) => {
+            e.stopPropagation();
+            clearImageSlot(slot);
+          });
+          input.addEventListener("change", () => {
+            if (input.files && input.files[0]) {
+              handleImageFile(slot, input.files[0]);
+            }
+          });
+
+          zone.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            zone.classList.add("is-dragover");
+          });
+          zone.addEventListener("dragleave", () => zone.classList.remove("is-dragover"));
+          zone.addEventListener("drop", (e) => {
+            e.preventDefault();
+            zone.classList.remove("is-dragover");
+            setActivePasteSlot(slot);
+            const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (f) handleImageFile(slot, f);
+          });
+        });
+
+        window.addEventListener("paste", (e) => {
+          const items = e.clipboardData && e.clipboardData.items;
+          if (!items) return;
+          for (const it of items) {
+            if (it.type && it.type.startsWith("image/")) {
+              const file = it.getAsFile();
+              if (file) {
+                handleImageFile(state.activePasteSlot, file);
+                break;
+              }
+            }
+          }
+        });
+      }
+
+      function buildJobPayload() {
+        const preset = getActivePreset();
+        const seedRaw = $("seedInput").value.trim();
+        return {
+          model: state.model,
+          pipeline_mode: state.pipelineMode,
+          aspect_ratio: state.aspectRatio,
+          resolution: state.resolution,
+          duration: state.duration,
+          batch_count: Number($("batchCount").value || 1),
+          preset_id: preset.id,
+          preset_prompt: preset.prompt,
+          garment_category: $("garmentCategory").value,
+          garment_fit: $("garmentFit").value,
+          lock_garment_detail: $("lockGarmentDetail").checked,
+          camera_move: $("cameraMove").value,
+          lighting: $("lightingStyle").value,
+          single_shot: $("singleShotCheck").checked,
+          audio_mode: $("audioMode").value,
+          prompt: $("promptInput").value.trim(),
+          negative_prompt: $("negativePromptInput").value.trim(),
+          seed: seedRaw ? Number(seedRaw) : null,
+          face_image: state.images.face ? { name: state.images.face.name, mime_type: state.images.face.mime_type, data: state.images.face.data } : null,
+          garment_image: state.images.garment ? { name: state.images.garment.name, mime_type: state.images.garment.mime_type, data: state.images.garment.data } : null,
+          scene_image: state.images.scene ? { name: state.images.scene.name, mime_type: state.images.scene.mime_type, data: state.images.scene.data } : null
+        };
+      }
+
+      function activateDirectWebMode() {
+        state.bridgeOnline = false;
+        state.isDirectMode = true;
+        state.directApiKey = loadDirectApiKey();
+
+        const pill = $("bridgeStatusPill");
+        const text = $("bridgeStatusText");
+        pill.className = "pill is-ok";
+        text.textContent = "Trực tiếp (GitHub / Mobile)";
+
+        $("fileProtocolBanner").classList.remove("is-visible");
+        $("topGoogleLoginBtn").style.display = "none";
+        $("openOutputsBtn").style.display = "none";
+        $("oauthStaticModeNotice").style.display = "block";
+        $("persistAuthLabel").innerHTML = "Lưu API Key ngay trên trình duyệt thiết bị này (<code>localStorage</code> — chỉ máy bạn dùng, không gửi lên GitHub)";
+        $("historyEmpty").textContent = "Chế độ Web Trực Tiếp (GitHub Pages / Điện thoại): video sau khi tạo sẽ tải thẳng về máy của bạn.";
+
+        setAuthTab("api_key");
+        updateAuthUI(buildDirectAuthSummary());
+      }
+
+      async function checkHealthAndInit() {
+        const pill = $("bridgeStatusPill");
+        const text = $("bridgeStatusText");
+        const banner = $("fileProtocolBanner");
+        const switchBtn = $("switchToLocalhostBtn");
+        const isLocalHost = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
+
+        if (!state.isFileMode && !isLocalHost) {
+          activateDirectWebMode();
+          return;
+        }
+
+        try {
+          const data = await apiFetch("/api/health", { method: "GET" });
+          state.bridgeOnline = true;
+          state.isDirectMode = false;
+          pill.className = "pill is-ok";
+          text.textContent = `Cầu nối sẵn sàng (Py ${data.python})`;
+          $("openOutputsBtn").style.display = "inline-flex";
+          $("oauthStaticModeNotice").style.display = "none";
+          $("persistAuthLabel").innerHTML = "Lưu cấu hình kết nối vào máy (<code>c:\\4\\.flow_config.json</code>, không đưa lên Git)";
+          updateAuthUI(data.auth);
+
+          if (state.isFileMode) {
+            banner.classList.add("is-visible");
+            switchBtn.style.display = "inline-flex";
+            $("fileBannerMsg").innerHTML = "Cầu nối <code>server.py</code> đã chạy sẵn. Bấm nút bên phải để chuyển sang <code>http://127.0.0.1:8765</code> tạo video trực tiếp.";
+          } else {
+            banner.classList.remove("is-visible");
+            await loadHistory();
+          }
+        } catch {
+          activateDirectWebMode();
+        }
+      }
+
+      function updateAuthUI(auth) {
+        if (!auth) return;
+        const pill = $("authStatusPill");
+        const text = $("authStatusText");
+
+        if (auth.connected) {
+          pill.className = "pill is-ok";
+          if (auth.auth_mode === "gcloud_oauth") {
+            const who = auth.oauth_email || (auth.gcloud && auth.gcloud.account) || auth.project_id || "Google OAuth";
+            text.textContent = `Đã kết nối: ${who}`;
+          } else {
+            text.textContent = `Đã kết nối Flow (${auth.api_key_masked || "API Key"})`;
+          }
+        } else {
+          pill.className = "pill is-err";
+          text.textContent = "Chưa kết nối Google Flow";
+        }
+
+        // Topbar Google profile chip vs login CTA
+        const chip = $("topGoogleProfileChip");
+        const topLoginBtn = $("topGoogleLoginBtn");
+        const loggedInCard = $("oauthLoggedInCard");
+        if (auth.oauth_logged_in) {
+          chip.classList.add("is-visible");
+          topLoginBtn.style.display = "none";
+          $("topGoogleEmail").textContent = auth.oauth_email || auth.oauth_name || "Google Account";
+          if (auth.oauth_picture) {
+            $("topGoogleAvatar").src = auth.oauth_picture;
+            $("topGoogleAvatar").style.display = "block";
+            $("oauthCardAvatar").src = auth.oauth_picture;
+            $("oauthCardAvatar").style.display = "block";
+          } else {
+            $("topGoogleAvatar").style.display = "none";
+            $("oauthCardAvatar").style.display = "none";
+          }
+          loggedInCard.classList.add("is-visible");
+          $("oauthCardName").textContent = auth.oauth_name || "Tài khoản Google đã đăng nhập";
+          $("oauthCardEmail").textContent = auth.oauth_email || "OAuth 2.0 Token";
+          $("oauthCardMeta").textContent = auth.has_refresh_token
+            ? "Tự động làm mới phiên (Refresh Token đang hoạt động)"
+            : "Phiên truy cập tạm thời";
+        } else {
+          chip.classList.remove("is-visible");
+          topLoginBtn.style.display = state.isDirectMode ? "none" : "inline-flex";
+          loggedInCard.classList.remove("is-visible");
+        }
+
+        state.oauthClientConfigured = Boolean(auth.oauth_client_configured);
+        state.oauthSecretValid = auth.oauth_secret_valid !== false;
+        const jsonStatusEl = $("oauthJsonStatus");
+        const secretEl = $("oauthClientSecretInput");
+        if (!state.oauthSecretValid) {
+          const issueText = auth.oauth_secret_issue || "Client Secret không hợp lệ";
+          jsonStatusEl.textContent = `⚠ Client Secret đã lưu bị lỗi (${issueText}) — hãy bấm 'Tải tệp client_secret_*.json' lại.`;
+          jsonStatusEl.style.color = "#fca5a5";
+          resetOAuthManualInputs();
+          secretEl.placeholder = "Hãy nạp lại tệp client_secret_*.json...";
+        } else if (auth.oauth_client_configured) {
+          const typeSuffix = auth.oauth_client_type ? ` · ${auth.oauth_client_type}` : "";
+          jsonStatusEl.textContent = `Đã lưu OAuth Client (${auth.oauth_client_id_masked}${typeSuffix})`;
+          jsonStatusEl.style.color = "#a7f3d0";
+          if (!state.oauthSecretDirty) {
+            secretEl.value = "";
+            secretEl.readOnly = true;
+            secretEl.placeholder = "Đã lưu từ JSON (để trống nếu không đổi)";
+          }
+        } else {
+          jsonStatusEl.textContent = "Chưa nạp OAuth Client JSON";
+          jsonStatusEl.style.color = "";
+          if (!state.oauthSecretDirty) {
+            secretEl.value = "";
+            secretEl.readOnly = true;
+            secretEl.placeholder = "GOCSPX-...";
+          }
+        }
+
+        const gcloudBox = $("gcloudDetectBox");
+        if (auth.gcloud && auth.gcloud.installed) {
+          gcloudBox.innerHTML = auth.gcloud.account
+            ? `Đã phát hiện tài khoản Google trên máy: <strong>${auth.gcloud.account}</strong> (Project: <code>${auth.gcloud.project || "chưa chọn"}</code>).`
+            : "Đã cài <code>gcloud CLI</code> nhưng chưa đăng nhập. Chạy <code>gcloud auth login</code> rồi kiểm tra lại.";
+        } else {
+          gcloudBox.innerHTML = "Không phát hiện <code>gcloud CLI</code> trên máy. Bạn hãy dùng nút <strong>Đăng nhập bằng tài khoản Google</strong> ở trên hoặc Tab 2 (API Key).";
+        }
+
+        if (auth.project_id && !$("projectIdInput").value) $("projectIdInput").value = auth.project_id;
+        if (auth.location) $("locationInput").value = auth.location;
+        $("useGcloudCliCheck").checked = Boolean(auth.use_gcloud_cli);
+        $("useVertexCheck").checked = Boolean(auth.use_vertex);
+        state.useVertex = Boolean(auth.use_vertex && auth.project_id);
+        renderModelOptions();
+      }
+
+      function resetOAuthManualInputs() {
+        const secretInp = $("oauthClientSecretInput");
+        secretInp.value = "";
+        secretInp.readOnly = true;
+        state.oauthSecretDirty = false;
+        state.oauthClientIdDirty = false;
+      }
+
+      function openModal(initialTab) {
+        if (initialTab) setAuthTab(initialTab);
+        if (!state.oauthSecretDirty) {
+          resetOAuthManualInputs();
+        }
+        $("connectModal").classList.add("is-open");
+      }
+
+      function closeModal() {
+        $("connectModal").classList.remove("is-open");
+      }
+
+      function setAuthTab(tabName) {
+        state.activeAuthTab = tabName;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const active = b.dataset.tab === tabName;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("is-active", p.id === `tab_${tabName}`);
+        });
+        $("sharedAuthActions").style.display = tabName === "flow_web" ? "none" : "block";
+      }
+
+      function collectAuthPayload() {
+        return {
+          auth_mode: state.activeAuthTab === "google_login" ? "gcloud_oauth" : "api_key",
+          api_key: $("apiKeyInput").value.trim(),
+          access_token: $("oauthTokenInput").value.trim(),
+          oauth_client_id: state.oauthClientIdDirty ? $("oauthClientIdInput").value.trim() : "",
+          oauth_client_secret: state.oauthSecretDirty ? $("oauthClientSecretInput").value.trim() : "",
+          project_id: $("projectIdInput").value.trim(),
+          location: $("locationInput").value.trim() || "us-central1",
+          use_vertex: $("useVertexCheck").checked,
+          use_gcloud_cli: $("useGcloudCliCheck").checked,
+          persist: $("persistAuthCheck").checked
+        };
+      }
+
+      function handleOAuthJsonFile(file) {
+        if (!file) return;
+        const box = $("verifyResultBox");
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const res = await apiFetch("/api/auth/oauth/parse-json", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                json_text: String(reader.result || ""),
+                save: true,
+                persist: $("persistAuthCheck").checked
+              })
+            });
+            $("oauthClientIdInput").value = res.client_id || "";
+            resetOAuthManualInputs();
+            if (res.project_id) $("projectIdInput").value = res.project_id;
+            updateAuthUI(res.auth);
+
+            let okMsg = "Đã nạp thành công OAuth Client JSON! Bây giờ bấm 'Đăng nhập bằng tài khoản Google' để đăng nhập.";
+            const expectedRedirect = `${window.location.origin}/api/auth/oauth/callback`;
+            if (res.client_type === "web" && Array.isArray(res.redirect_uris) && !res.redirect_uris.includes(expectedRedirect)) {
+              okMsg += ` Lưu ý (Web client): hãy chắc chắn bạn đã thêm '${expectedRedirect}' vào Authorized redirect URIs trong Google Cloud Credentials.`;
+            }
+            box.className = "verify-result is-ok";
+            box.textContent = okMsg;
+          } catch (err) {
+            box.className = "verify-result is-err";
+            box.textContent = `Lỗi đọc OAuth JSON: ${err.message}`;
+          } finally {
+            $("oauthClientJsonInput").value = "";
+          }
+        };
+        reader.onerror = () => {
+          $("oauthClientJsonInput").value = "";
+          box.className = "verify-result is-err";
+          box.textContent = "Không đọc được tệp JSON đã chọn.";
+        };
+        reader.readAsText(file);
+      }
+
+      async function startGoogleOAuthLogin() {
+        const box = $("verifyResultBox");
+        box.className = "verify-result";
+        box.textContent = "";
+
+        if (!state.bridgeOnline || state.isFileMode) {
+          openModal("google_login");
+          box.className = "verify-result is-err";
+          box.textContent = "Tính năng đăng nhập Google cần mở qua http://127.0.0.1:8765 (chạy start.bat).";
+          return;
+        }
+
+        if (!state.oauthSecretValid && !state.oauthSecretDirty) {
+          openModal("google_login");
+          box.className = "verify-result is-err";
+          box.textContent = "OAuth Client Secret đang lưu trước đó bị lỗi (trình duyệt đã điền nhầm API Key vào ô Secret). Hãy bấm '📂 Tải tệp client_secret_*.json' để nạp lại đúng tệp JSON rồi đăng nhập.";
+          return;
+        }
+
+        // Open popup synchronously on click to avoid popup blockers.
+        const popup = window.open(
+          "about:blank",
+          "flow_google_oauth",
+          "width=520,height=680,resizable=yes,scrollbars=yes"
+        );
+
+        try {
+          const res = await apiFetch("/api/auth/oauth/start", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              client_id: state.oauthClientIdDirty ? $("oauthClientIdInput").value.trim() : "",
+              client_secret: state.oauthSecretDirty ? $("oauthClientSecretInput").value.trim() : "",
+              project_id: $("projectIdInput").value.trim(),
+              location: $("locationInput").value.trim() || "us-central1",
+              use_vertex: $("useVertexCheck").checked,
+              persist: $("persistAuthCheck").checked
+            })
+          });
+
+          if (popup && !popup.closed) {
+            popup.location.href = res.auth_url;
+            const watchTimer = setInterval(async () => {
+              if (popup.closed) {
+                clearInterval(watchTimer);
+                await checkHealthAndInit();
+              }
+            }, 600);
+          } else {
+            window.location.href = res.auth_url;
+          }
+        } catch (err) {
+          if (popup && !popup.closed) popup.close();
+          openModal("google_login");
+          box.className = "verify-result is-err";
+          box.textContent = err.message;
+        }
+      }
+
+      async function logoutGoogleOAuth() {
+        const box = $("verifyResultBox");
+        try {
+          const res = await apiFetch("/api/auth/oauth/logout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: "{}"
+          });
+          $("oauthTokenInput").value = "";
+          updateAuthUI(res.auth);
+          box.className = "verify-result is-ok";
+          box.textContent = "Đã đăng xuất tài khoản Google.";
+        } catch (err) {
+          box.className = "verify-result is-err";
+          box.textContent = err.message;
+        }
+      }
+
+      async function saveAuth(verifyAfter) {
+        const box = $("verifyResultBox");
+        box.className = "verify-result";
+        box.textContent = "";
+
+        if (state.isDirectMode) {
+          const enteredKey = $("apiKeyInput").value.trim() || state.directApiKey;
+          if (!enteredKey) {
+            setAuthTab("api_key");
+            box.className = "verify-result is-err";
+            box.textContent = "Vui lòng dán Gemini API Key (tại tab 2. Gemini API Key) để dùng trực tiếp trên điện thoại / GitHub Pages.";
+            return;
+          }
+          saveDirectApiKey(enteredKey, $("persistAuthCheck").checked);
+          updateAuthUI(buildDirectAuthSummary());
+          if (!verifyAfter) {
+            box.className = "verify-result is-ok";
+            box.textContent = "Đã lưu Gemini API Key ngay trên trình duyệt thiết bị này.";
+            return;
+          }
+          try {
+            box.className = "verify-result is-ok";
+            box.textContent = "Đang kiểm tra API Key trực tiếp tới Google Gemini...";
+            const data = await directGeminiJson(
+              "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
+              "GET",
+              null,
+              state.directApiKey
+            );
+            const names = new Set((data.models || []).map((m) => String(m.name || "").replace(new RegExp("^models/"), "")));
+            const reachable = Object.keys(MODEL_SPECS).filter((id) => names.has(id));
+            box.className = "verify-result is-ok";
+            box.textContent = `Kết nối trực tiếp thành công (${(data.models || []).length} model khả dụng${reachable.length ? " · Flow: " + reachable.join(", ") : ""}).`;
+          } catch (err) {
+            box.className = "verify-result is-err";
+            box.textContent = `Lỗi xác thực API Key: ${formatDirectError(err.message)}`;
+          }
+          return;
+        }
+
+        if (!state.bridgeOnline) {
+          box.className = "verify-result is-err";
+          box.textContent = "Chưa chạy cầu nối server.py (hãy chạy start.bat và mở http://127.0.0.1:8765).";
+          return;
+        }
+        try {
+          const authData = collectAuthPayload();
+          const saved = await apiFetch("/api/auth/save", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(authData)
+          });
+          updateAuthUI(saved.auth);
+
+          if (!verifyAfter) {
+            box.className = "verify-result is-ok";
+            box.textContent = "Đã lưu cấu hình kết nối.";
+            return;
+          }
+          box.className = "verify-result is-ok";
+          box.textContent = "Đang kiểm tra kết nối thực tế tới Google Flow...";
+          const ver = await apiFetch("/api/auth/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(authData)
+          });
+          const modelsTxt = (ver.reachable_models && ver.reachable_models.length)
+            ? ver.reachable_models.join(", ")
+            : "Đã xác thực tài khoản";
+          box.className = "verify-result is-ok";
+          box.textContent = `Kết nối thành công (${ver.provider} · ${ver.account}). Model khả dụng: ${modelsTxt}`;
+        } catch (err) {
+          box.className = "verify-result is-err";
+          box.textContent = `Lỗi xác thực: ${err.message}`;
+        }
+      }
+
+      async function clearAuth() {
+        const box = $("verifyResultBox");
+        if (state.isDirectMode) {
+          saveDirectApiKey("", false);
+          $("apiKeyInput").value = "";
+          $("oauthTokenInput").value = "";
+          $("oauthClientIdInput").value = "";
+          resetOAuthManualInputs();
+          updateAuthUI(buildDirectAuthSummary());
+          box.className = "verify-result is-ok";
+          box.textContent = "Đã xóa Gemini API Key khỏi trình duyệt này.";
+          return;
+        }
+        try {
+          const res = await apiFetch("/api/auth/save", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ clear: true })
+          });
+          $("apiKeyInput").value = "";
+          $("oauthTokenInput").value = "";
+          $("oauthClientIdInput").value = "";
+          resetOAuthManualInputs();
+          updateAuthUI(res.auth);
+          box.className = "verify-result is-ok";
+          box.textContent = "Đã ngắt kết nối và xóa khóa đã lưu.";
+        } catch (err) {
+          box.className = "verify-result is-err";
+          box.textContent = err.message;
+        }
+      }
+
+      async function exportAndOpenFlowWeb() {
+        const promptText = buildLocalComposedPrompt();
+        const copied = await copyTextSafe(promptText);
+        window.open("https://labs.google/fx/tools/flow", "_blank", "noopener,noreferrer");
+        showFormError("");
+        showToast(copied
+          ? "Đã copy Prompt chuẩn Flow! Hãy dán vào Google Flow Web & chọn ảnh mặt + áo."
+          : "Đã mở Google Flow Web — bạn hãy bấm Copy lại Prompt nếu trình duyệt chặn clipboard.");
+      }
+
+      function downloadDataUrl(dataUrl, filename) {
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      function downloadAllUploadedPngs() {
+        let count = 0;
+        if (state.images.face) {
+          downloadDataUrl(state.images.face.data, "1_face_reference.png");
+          count += 1;
+        }
+        if (state.images.garment) {
+          downloadDataUrl(state.images.garment.data, "2_shirt_reference.png");
+          count += 1;
+        }
+        if (state.images.scene) {
+          downloadDataUrl(state.images.scene.data, "3_scene_reference.png");
+          count += 1;
+        }
+        if (!count) {
+          showFormError("Hãy tải lên Ảnh khuôn mặt hoặc Ảnh mẫu áo ở cột trái trước.");
+        }
+      }
+
+      async function runGarmentAnalysis() {
+        showFormError("");
+        if (!state.images.garment && !state.images.face) {
+          showFormError("Vui lòng tải lên ít nhất Ảnh mẫu áo (hoặc Ảnh khuôn mặt) để AI phân tích.");
+          return;
+        }
+        if (state.isDirectMode && !state.directApiKey) {
+          openModal("api_key");
+          showFormError("Chưa nhập Gemini API Key. Hãy dán API Key miễn phí từ aistudio.google.com/apikey rồi bấm Lưu.");
+          return;
+        }
+
+        const btn = $("analyzeGarmentBtn");
+        btn.disabled = true;
+        btn.textContent = "⏳ AI đang đọc mẫu áo...";
+
+        try {
+          let res;
+          if (state.isDirectMode) {
+            res = await directAnalyzeGarment(buildJobPayload(), state.directApiKey);
+          } else {
+            res = await apiFetch("/api/analyze-garment", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(buildJobPayload())
+            });
+          }
+
+          if (res.garment_category) $("garmentCategory").value = res.garment_category;
+          if (res.garment_fit) $("garmentFit").value = res.garment_fit;
+          if (res.action_prompt) $("promptInput").value = res.action_prompt;
+
+          state.lastAnalyzedPrompt = res.full_flow_prompt || buildLocalComposedPrompt();
+          $("composedPromptPreview").textContent = state.lastAnalyzedPrompt;
+
+          const copied = await copyTextSafe(state.lastAnalyzedPrompt);
+          $("aiVisionSummaryText").textContent = `${res.garment_summary_vi || ""} (Model: ${res.used_model || "gemini-3.5-flash-lite"})`;
+          $("aiVisionCopyStatus").textContent = copied
+            ? "Đã tự động copy Prompt chuẩn Flow!"
+            : "Sẵn sàng — bấm nút Copy bên dưới";
+          $("aiVisionResultCard").classList.add("is-visible");
+          if (copied) showToast("AI đã đọc xong mẫu áo & tự động copy Prompt!");
+        } catch (err) {
+          showFormError(`Lỗi AI đọc mẫu áo: ${err.message}`);
+          if (String(err.message || "").includes("Chưa kết nối") || String(err.message || "").includes("API Key")) openModal("api_key");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "✨ AI Đọc Mẫu Áo & Viết Prompt (Free Tier)";
+        }
+      }
+
+      async function runTryonPreview() {
+        showFormError("");
+        if (!state.images.face || !state.images.garment) {
+          showFormError("Vui lòng tải cả Ảnh khuôn mặt và Ảnh mẫu áo để tạo ảnh mặc thử.");
+          return;
+        }
+        if (state.isDirectMode && !state.directApiKey) {
+          openModal("api_key");
+          showFormError("Chưa nhập Gemini API Key. Hãy dán API Key ở tab 2 trước khi chạy AI Mặc Thử.");
+          return;
+        }
+        const btn = $("tryonPreviewBtn");
+        btn.disabled = true;
+        btn.textContent = "Đang ghép AI Mặc Thử...";
+        try {
+          let imgUrl;
+          if (state.isDirectMode) {
+            const res = await directTryonPreview(buildJobPayload(), state.directApiKey);
+            imgUrl = res.tryon_url;
+          } else {
+            const res = await apiFetch("/api/tryon-preview", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(buildJobPayload())
+            });
+            imgUrl = apiBase() + res.tryon_url;
+          }
+          $("tryonStripImg").src = imgUrl;
+          $("tryonDownloadLink").href = imgUrl;
+          $("tryonStrip").classList.add("is-visible");
+        } catch (err) {
+          showFormError(`Lỗi AI Mặc Thử: ${formatDirectError(err.message)}`);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Xem thử ảnh mặc áo trước";
+        }
+      }
+
+      function setStageMode(mode) {
+        $("emptyStage").style.display = mode === "empty" ? "block" : "none";
+        $("progressBox").style.display = mode === "running" ? "block" : "none";
+        $("videoFrame").style.display = mode === "video" ? "flex" : "none";
+        $("stageToolbar").style.display = mode === "video" ? "flex" : "none";
+      }
+
+      function displayVideoResult(record, allOutputs) {
+        state.lastResult = record;
+        setStageMode("video");
+
+        const frame = $("videoFrame");
+        frame.className = "video-frame " + (record.aspect_ratio === "16:9" ? "is-landscape" : "is-portrait");
+        $("viewportRatioBadge").textContent = record.aspect_ratio;
+
+        const player = $("mainVideoPlayer");
+        const isDirectUrl = /^(blob:|data:|https?:)/i.test(String(record.video_url || ""));
+        const fullUrl = isDirectUrl ? record.video_url : (apiBase() + record.video_url);
+        player.src = fullUrl;
+        player.play().catch(() => {});
+
+        $("downloadVideoLink").href = fullUrl;
+        $("downloadVideoLink").download = `tiktok_${record.id}.mp4`;
+        $("resultMetaText").textContent = `${record.model} · ${record.resolution} · ${record.duration}s · ${record.size_kb || "?"} KB`;
+
+        const extBtn = $("extendVideoBtn");
+        extBtn.style.display = (record.family === "omni" && record.interaction_id) ? "inline-flex" : "none";
+
+        if (record.tryon_url) {
+          const tryonSrc = /^(blob:|data:|https?:)/i.test(String(record.tryon_url)) ? record.tryon_url : (apiBase() + record.tryon_url);
+          $("tryonStripImg").src = tryonSrc;
+          $("tryonDownloadLink").href = tryonSrc;
+          $("tryonStrip").classList.add("is-visible");
+        }
+
+        const strip = $("batchStrip");
+        strip.innerHTML = "";
+        if (allOutputs && allOutputs.length > 1) {
+          strip.style.display = "flex";
+          allOutputs.forEach((item, idx) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "btn btn-sm" + (item.id === record.id ? " btn-primary" : "");
+            b.textContent = `Video #${idx + 1}`;
+            b.addEventListener("click", () => displayVideoResult(item, allOutputs));
+            strip.appendChild(b);
+          });
+        } else {
+          strip.style.display = "none";
+        }
+      }
+
+      async function startGeneration(extendFromInteractionId) {
+        showFormError("");
+        const payload = buildJobPayload();
+        if (extendFromInteractionId) {
+          payload.extend_from_interaction_id = extendFromInteractionId;
+          payload.model = "gemini-omni-1.2-flash";
+          payload.duration = Math.min(10, Math.max(3, state.duration));
+          payload.batch_count = 1;
+        }
+
+        if (state.isDirectMode) {
+          if (!state.directApiKey) {
+            openModal("api_key");
+            showFormError("Chưa nhập Gemini API Key. Hãy dán API Key ở tab 2 (hoặc dùng nút 'Mở Google Flow Web + Copy Prompt').");
+            return;
+          }
+          $("generateBtn").disabled = true;
+          setStageMode("running");
+          $("batchStrip").style.display = "none";
+          $("progressTitle").textContent = extendFromInteractionId ? "Đang nối dài video (+Omni Extend)..." : "Đang tạo video trực tiếp qua Google Flow...";
+          $("jobLogList").innerHTML = "<li>Đang gửi yêu cầu từ trình duyệt...</li>";
+          try {
+            const rec = await directStartGeneration(payload, state.directApiKey, extendFromInteractionId);
+            displayVideoResult(rec, [rec]);
+            showToast("Đã tạo xong video! Bấm '⬇ Tải video MP4' để lưu về điện thoại.");
+          } catch (err) {
+            setStageMode(state.lastResult ? "video" : "empty");
+            showFormError(formatDirectError(err.message));
+          } finally {
+            $("generateBtn").disabled = false;
+          }
+          return;
+        }
+
+        if (state.isFileMode || !state.bridgeOnline) {
+          showFormError("Vui lòng chạy start.bat và mở http://127.0.0.1:8765 để gửi lệnh render tới Google Flow.");
+          return;
+        }
+
+        $("generateBtn").disabled = true;
+        setStageMode("running");
+        $("batchStrip").style.display = "none";
+        $("progressTitle").textContent = extendFromInteractionId ? "Đang nối dài video (+Omni Extend)..." : "Đang tạo video qua Google Flow...";
+        $("jobLogList").innerHTML = "<li>Đang gửi yêu cầu...</li>";
+
+        try {
+          const res = await apiFetch("/api/jobs", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          state.currentJobId = res.job.id;
+          pollJobStatus(res.job.id);
+        } catch (err) {
+          $("generateBtn").disabled = false;
+          setStageMode(state.lastResult ? "video" : "empty");
+          showFormError(err.message);
+          if (err.message.includes("Chưa kết nối")) openModal();
+        }
+      }
+
+      function pollJobStatus(jobId) {
+        if (state.pollTimer) clearTimeout(state.pollTimer);
+        const tick = async () => {
+          try {
+            const job = await apiFetch(`/api/jobs/${jobId}`, { method: "GET" });
+            $("progressTitle").textContent = job.message || "Đang xử lý...";
+            const logEl = $("jobLogList");
+            logEl.innerHTML = "";
+            (job.logs || []).forEach((line) => {
+              const li = document.createElement("li");
+              li.textContent = line;
+              logEl.appendChild(li);
+            });
+            logEl.scrollTop = logEl.scrollHeight;
+
+            if (job.tryon_url) {
+              $("tryonStripImg").src = apiBase() + job.tryon_url;
+              $("tryonDownloadLink").href = apiBase() + job.tryon_url;
+              $("tryonStrip").classList.add("is-visible");
+            }
+
+            if (job.status === "completed") {
+              $("generateBtn").disabled = false;
+              state.currentJobId = null;
+              if (job.outputs && job.outputs.length) {
+                displayVideoResult(job.outputs[0], job.outputs);
+              }
+              await loadHistory();
+              return;
+            }
+            if (job.status === "failed" || job.status === "cancelled") {
+              $("generateBtn").disabled = false;
+              state.currentJobId = null;
+              setStageMode(state.lastResult ? "video" : "empty");
+              showFormError(job.error || "Tác vụ đã dừng.");
+              return;
+            }
+            state.pollTimer = setTimeout(tick, 2000);
+          } catch (err) {
+            state.pollTimer = setTimeout(tick, 3000);
+          }
+        };
+        tick();
+      }
+
+      async function cancelCurrentJob() {
+        if (state.isDirectMode) {
+          state.directCancelRequested = true;
+          $("progressTitle").textContent = "Đang dừng tác vụ...";
+          return;
+        }
+        if (!state.currentJobId) return;
+        try {
+          await apiFetch(`/api/jobs/${state.currentJobId}/cancel`, { method: "POST", body: "{}" });
+        } catch {
+          // Best-effort cancellation.
+        }
+      }
+
+      async function loadHistory() {
+        if (!state.bridgeOnline || state.isFileMode) return;
+        try {
+          const data = await apiFetch("/api/history", { method: "GET" });
+          const items = data.items || [];
+          const container = $("historyContainer");
+          const empty = $("historyEmpty");
+          container.innerHTML = "";
+          if (!items.length) {
+            empty.style.display = "block";
+            return;
+          }
+          empty.style.display = "none";
+          items.forEach((item) => {
+            const card = document.createElement("article");
+            card.className = "history-card";
+            const vidUrl = apiBase() + item.video_url;
+            card.innerHTML = `
+              <video class="history-thumb" src="${vidUrl}" muted preload="metadata"></video>
+              <div class="history-body">
+                <div class="history-meta">
+                  <span>${item.aspect_ratio} · ${item.resolution}</span>
+                  <span>${item.duration}s</span>
+                </div>
+                <div style="font-size:11px; color:var(--text-muted);">${item.created_at || ""}</div>
+                <div class="history-actions">
+                  <button type="button" class="btn btn-sm" style="flex:1;" data-play="1">Phát</button>
+                  <a class="btn btn-sm" href="${vidUrl}" download="tiktok_${item.id}.mp4">Tải</a>
+                  <button type="button" class="btn btn-danger btn-sm" data-del="1" aria-label="Xóa video">×</button>
+                </div>
+              </div>
+            `;
+            card.querySelector('[data-play="1"]').addEventListener("click", () => {
+              displayVideoResult(item, [item]);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+            card.querySelector('[data-del="1"]').addEventListener("click", async () => {
+              await apiFetch(`/api/history/${item.id}`, { method: "DELETE" });
+              await loadHistory();
+            });
+            container.appendChild(card);
+          });
+        } catch {
+          // Ignore transient history read failures.
+        }
+      }
+
+      function wireEvents() {
+        renderPresets();
+        renderModelOptions();
+        applyPreset("mirror_tryon");
+        setupDropzones();
+
+        $("modelSelect").addEventListener("change", (e) => {
+          state.model = e.target.value;
+          syncModelConstraintsUI();
+          updatePromptPreview();
+        });
+
+        document.querySelectorAll("#pipelineModeGroup .seg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.pipelineMode = btn.dataset.pipeline;
+            document.querySelectorAll("#pipelineModeGroup .seg-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+            updatePromptPreview();
+          });
+        });
+
+        document.querySelectorAll("#aspectRatioGroup .seg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.aspectRatio = btn.dataset.ratio;
+            document.querySelectorAll("#aspectRatioGroup .seg-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+            $("viewportRatioBadge").textContent = state.aspectRatio;
+            $("videoFrame").className = "video-frame " + (state.aspectRatio === "16:9" ? "is-landscape" : "is-portrait");
+            updatePromptPreview();
+          });
+        });
+
+        document.querySelectorAll("#resolutionGroup .seg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (btn.disabled) return;
+            state.resolution = btn.dataset.res;
+            syncModelConstraintsUI();
+          });
+        });
+
+        $("durationSlider").addEventListener("input", (e) => setDurationValue(e.target.value));
+
+        ["garmentCategory", "garmentFit", "lockGarmentDetail", "promptInput", "cameraMove", "lightingStyle", "audioMode", "singleShotCheck", "negativePromptInput"].forEach((id) => {
+          $(id).addEventListener("input", updatePromptPreview);
+          $(id).addEventListener("change", updatePromptPreview);
+        });
+
+        $("generateBtn").addEventListener("click", () => startGeneration(null));
+        $("analyzeGarmentBtn").addEventListener("click", runGarmentAnalysis);
+        $("copyAnalyzedPromptBtn").addEventListener("click", async () => {
+          const txt = state.lastAnalyzedPrompt || buildLocalComposedPrompt();
+          if (await copyTextSafe(txt)) {
+            $("aiVisionCopyStatus").textContent = "Đã copy vào clipboard!";
+            showToast("Đã copy Prompt chuẩn Flow!");
+          }
+        });
+        $("openFlowAfterAnalyzeBtn").addEventListener("click", exportAndOpenFlowWeb);
+        $("downloadCleanPngsBtn").addEventListener("click", downloadAllUploadedPngs);
+        $("tryonPreviewBtn").addEventListener("click", runTryonPreview);
+        $("exportFlowWebBtn").addEventListener("click", exportAndOpenFlowWeb);
+        $("modalLaunchFlowWebBtn").addEventListener("click", exportAndOpenFlowWeb);
+        $("downloadNormalizedAssetsBtn").addEventListener("click", downloadAllUploadedPngs);
+
+        $("cancelJobBtn").addEventListener("click", cancelCurrentJob);
+        $("extendVideoBtn").addEventListener("click", () => {
+          if (state.lastResult && state.lastResult.interaction_id) {
+            startGeneration(state.lastResult.interaction_id);
+          }
+        });
+        $("copyPromptResultBtn").addEventListener("click", async () => {
+          if (state.lastResult && state.lastResult.prompt && await copyTextSafe(state.lastResult.prompt)) {
+            $("copyPromptResultBtn").textContent = "Đã copy!";
+            setTimeout(() => { $("copyPromptResultBtn").textContent = "Copy Prompt đã dùng"; }, 1500);
+          }
+        });
+
+        $("openOutputsBtn").addEventListener("click", () => {
+          if (state.bridgeOnline && !state.isFileMode) {
+            apiFetch("/api/open-outputs", { method: "POST", body: "{}" }).catch(() => {});
+          }
+        });
+        $("refreshHistoryBtn").addEventListener("click", loadHistory);
+
+        $("openConnectBtn").addEventListener("click", () => openModal());
+        $("topGoogleLoginBtn").addEventListener("click", () => {
+          if (state.oauthClientConfigured && state.oauthSecretValid) {
+            startGoogleOAuthLogin();
+          } else {
+            openModal("google_login");
+          }
+        });
+        const secretInp = $("oauthClientSecretInput");
+        const unlockSecretInp = () => { secretInp.readOnly = false; };
+        secretInp.addEventListener("pointerdown", unlockSecretInp);
+        secretInp.addEventListener("keydown", unlockSecretInp);
+        secretInp.addEventListener("input", (e) => {
+          if (e.isTrusted && !secretInp.readOnly) {
+            state.oauthSecretDirty = Boolean(secretInp.value.trim());
+          }
+        });
+        $("oauthClientIdInput").addEventListener("input", (e) => {
+          if (e.isTrusted) {
+            state.oauthClientIdDirty = Boolean($("oauthClientIdInput").value.trim());
+          }
+        });
+        $("topGoogleLogoutBtn").addEventListener("click", logoutGoogleOAuth);
+        $("logoutOAuthBtn").addEventListener("click", logoutGoogleOAuth);
+        $("verifyOAuthNowBtn").addEventListener("click", () => {
+          setAuthTab("google_login");
+          saveAuth(true);
+        });
+        $("startGoogleOAuthBtn").addEventListener("click", startGoogleOAuthLogin);
+        $("uploadOAuthJsonBtn").addEventListener("click", () => $("oauthClientJsonInput").click());
+        $("oauthClientJsonInput").addEventListener("change", () => {
+          const f = $("oauthClientJsonInput").files && $("oauthClientJsonInput").files[0];
+          if (f) handleOAuthJsonFile(f);
+        });
+        $("copyRedirectUriBtn").addEventListener("click", async () => {
+          const uri = `${window.location.origin}/api/auth/oauth/callback`;
+          $("oauthRedirectUriDisplay").textContent = uri;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(uri);
+            $("copyRedirectUriBtn").textContent = "Đã copy!";
+            setTimeout(() => { $("copyRedirectUriBtn").textContent = "Copy URI"; }, 1400);
+          }
+        });
+        window.addEventListener("message", async (e) => {
+          if (e.origin !== window.location.origin || !e.data || e.data.type !== "flow_oauth_done") return;
+          const box = $("verifyResultBox");
+          await checkHealthAndInit();
+          if (e.data.ok) {
+            box.className = "verify-result is-ok";
+            box.textContent = `Đăng nhập Google thành công (${e.data.email || "OAuth 2.0"})!`;
+          } else {
+            openModal("google_login");
+            box.className = "verify-result is-err";
+            box.textContent = e.data.message || "Đăng nhập Google thất bại.";
+          }
+        });
+        $("closeConnectBtn").addEventListener("click", closeModal);
+        $("connectModal").addEventListener("click", (e) => {
+          if (e.target === $("connectModal")) closeModal();
+        });
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.addEventListener("click", () => setAuthTab(b.dataset.tab));
+        });
+        $("toggleApiKeyVisBtn").addEventListener("click", () => {
+          const inp = $("apiKeyInput");
+          const show = inp.type === "password";
+          inp.type = show ? "text" : "password";
+          $("toggleApiKeyVisBtn").textContent = show ? "Ẩn" : "Hiện";
+        });
+        $("saveAndVerifyAuthBtn").addEventListener("click", () => saveAuth(true));
+        $("saveOnlyAuthBtn").addEventListener("click", () => saveAuth(false));
+        $("clearAuthBtn").addEventListener("click", clearAuth);
+
+        $("switchToLocalhostBtn").addEventListener("click", () => {
+          window.location.href = LOCAL_BRIDGE_URL + "/";
+        });
+        $("recheckBridgeBtn").addEventListener("click", checkHealthAndInit);
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && $("connectModal").classList.contains("is-open")) {
+            closeModal();
+          }
+          if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && !$("generateBtn").disabled) {
+            e.preventDefault();
+            startGeneration(null);
+          }
+        });
+      }
+
+      wireEvents();
+      checkHealthAndInit();
+    })();
+  </script>
+</body>
+</html>
